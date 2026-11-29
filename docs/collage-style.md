@@ -30,6 +30,14 @@ In the user's words:
   naturalness → woodblock prints of birds. Disarray in a populace → a bustling city in disarray. Inflaming
   passions → an angry dragon or yokai. Abiding by the Way like the wind → leaves or branches in the wind. Picture
   and audio go hand in hand and make sense together.
+- **The test for every image and collage piece** (the user's note of 29 Nov 2026, after the first cut of
+  `shorts/ai-new-mind-on-the-block/` had seven pictures that were "kind of related"): What is being said at this
+  moment? What was just said? What is about to be said? Does the picture convey that message, and capture its
+  essence and meaning, or is it only related in some way? Only the first is good enough. A viewer with the sound
+  off should get the idea from the picture. Examples from that Short: "your religions are built on that" (after
+  "proud that your species is dominant") is not "a temple"; "it could be very good" is not "a crane"; "it's
+  probably going to be both" is not "a mountain"; "relationships with these AIs" needs people with machines, not
+  a woman with a mirror. Give picture researchers the surrounding lines and this test, not just a subject.
 - **Collages.** In the style of the reference video (https://youtu.be/CMqw9usH8-8), simpler and smaller, 5–15 s
   each. What the user likes about it: a balance of black-and-white and colour; simple animated movements of the
   pieces; the collage being built up (a background and a couple of images first, then a couple more, then a
