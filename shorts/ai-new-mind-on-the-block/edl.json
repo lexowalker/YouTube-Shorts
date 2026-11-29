@@ -276,15 +276,15 @@
   {
    "t0": 54.73,
    "t1": 58.1,
-   "note": "your religions are built on that: Kinryuzan temple",
+   "note": "your religions are built on that: a bodhisattva enthroned on a subdued elephant",
    "kind": "image",
-   "key": "aic-34096",
-   "file": ".work/img/aic-34096_full.jpg",
+   "key": "cma-1915.219",
+   "file": ".work/img/cma-1915.219_full.jpg",
    "crop": [
-    204,
-    0,
-    1688,
-    3000
+    334,
+    1385,
+    2655,
+    4720
    ],
    "zoom": [
     1.0,
@@ -304,15 +304,15 @@
   {
    "t0": 67.76,
    "t1": 76.88,
-   "note": "more powerful than all humans, major freakout: the Great Wave over the boats",
+   "note": "more powerful than all humans, major freakout: a colossal wind-up automaton swarmed by tiny people",
    "kind": "image",
-   "key": "aic-24645",
-   "file": ".work/img/aic-24645_full.jpg",
+   "key": "aic-110542",
+   "file": ".work/img/aic-110542_full.jpg",
    "crop": [
-    510,
+    1320,
     0,
-    1156,
-    2056
+    1242,
+    2208
    ],
    "zoom": [
     1.0,
@@ -338,55 +338,68 @@
    "collage": {
     "pieces": [
      {
-      "img": "aic-23868",
+      "img": "ext-phone-1909",
       "box": [
-       0.08,
-       0.25,
-       0.65,
-       0.75
+       0.12,
+       0.12,
+       0.95,
+       0.88
       ],
       "tone": "bw",
       "pos": [
-       0.3,
-       0.2
+       0.29,
+       0.19
       ],
-      "w": 0.54,
+      "w": 0.5,
       "rot": -4,
       "at": -0.45,
       "from": "left"
      },
      {
-      "img": "cma-1955.557",
-      "box": [
-       0.2,
-       0.1,
-       0.82,
-       0.94
-      ],
-      "tone": "color",
+      "shape": "paper",
+      "color": "#A8322A",
       "pos": [
-       0.77,
+       0.74,
        0.21
       ],
-      "w": 0.38,
+      "w": 0.56,
+      "h": 0.27,
       "rot": 5,
+      "at": 0.46,
+      "from": "right"
+     },
+     {
+      "img": "ext-metropolis-rotwang",
+      "box": [
+       0.3,
+       0.02,
+       1.0,
+       1.0
+      ],
+      "tone": "bw",
+      "pos": [
+       0.73,
+       0.2
+      ],
+      "w": 0.48,
+      "rot": 3,
       "at": 0.71,
       "from": "right"
      },
      {
-      "img": "aic-22934",
+      "img": "ext-phone-1915",
       "box": [
-       0.05,
-       0.15,
-       1.0,
-       0.85
+       0.2,
+       0.12,
+       0.9,
+       0.9
       ],
-      "tone": "color",
+      "tone": "bw",
       "pos": [
-       0.29,
-       0.49
+       0.27,
+       0.465
       ],
-      "w": 0.5,
+      "w": 0.4,
       "rot": 3,
       "at": 4.63,
       "from": "left"
@@ -395,27 +408,27 @@
       "shape": "disc",
       "color": "#D8A928",
       "pos": [
-       0.76,
+       0.72,
        0.5
       ],
-      "w": 0.4,
+      "w": 0.44,
       "at": 6.99,
       "from": "down"
      },
      {
-      "img": "cma-1963.513",
+      "img": "ext-metropolis-gaze",
       "box": [
        0.1,
-       0.25,
+       0.05,
        0.9,
-       0.85
+       1.0
       ],
-      "tone": "color",
+      "tone": "bw",
       "pos": [
-       0.76,
-       0.51
+       0.73,
+       0.5
       ],
-      "w": 0.44,
+      "w": 0.5,
       "rot": -4,
       "at": 7.19,
       "from": "right"
@@ -426,24 +439,31 @@
   {
    "t0": 92.41,
    "t1": 96.34,
-   "note": "exploit people with a power like that: puppet worked by its handler",
-   "kind": "image",
-   "key": "aic-81177",
-   "file": ".work/img/aic-81177_full.jpg",
-   "crop": [
-    586,
-    0,
-    1266,
-    2250
-   ],
-   "zoom": [
-    1.0,
-    1.035
-   ],
-   "pan": [
-    0,
-    0
-   ]
+   "note": "exploit people with a power like that: one woman holding a ring of men on telephone wires",
+   "kind": "collage",
+   "name": "exploit",
+   "collage": {
+    "pieces": [
+     {
+      "img": "ext-live-wire",
+      "box": [
+       0.0,
+       0.0,
+       1.0,
+       1.0
+      ],
+      "tone": "color",
+      "pos": [
+       0.5,
+       0.335
+      ],
+      "w": 0.8,
+      "rot": -1.5,
+      "at": -0.45,
+      "from": "down"
+     }
+    ]
+   }
   },
   {
    "t0": 96.34,
@@ -460,19 +480,19 @@
    "collage": {
     "pieces": [
      {
-      "img": "aic-77320",
+      "img": "cma-1953.123",
       "box": [
-       0.0,
-       0.0,
+       0.2,
+       0.2,
        0.8,
-       0.62
+       0.66
       ],
       "tone": "color",
       "pos": [
        0.27,
-       0.28
+       0.27
       ],
-      "w": 0.48,
+      "w": 0.46,
       "rot": -3,
       "at": -0.35,
       "from": "left"
@@ -488,7 +508,7 @@
       "tone": "color",
       "pos": [
        0.74,
-       0.3
+       0.29
       ],
       "w": 0.45,
       "rot": 4,
@@ -496,20 +516,13 @@
       "from": "right"
      },
      {
-      "img": "cma-1930.189",
-      "box": [
-       0.35,
-       0.15,
-       1.0,
-       0.85
-      ],
-      "tone": "bw",
+      "shape": "taiji",
       "pos": [
        0.5,
-       0.52
+       0.5
       ],
-      "w": 0.6,
-      "rot": -1.5,
+      "w": 0.4,
+      "rot": -15,
       "at": 5.98,
       "from": "down"
      }
@@ -519,15 +532,15 @@
   {
    "t0": 111.83,
    "t1": 116.03,
-   "note": "Dharma, a rebirth of Dharma: Bodhidharma",
+   "note": "Dharma, a rebirth of Dharma: the Buddha teaching",
    "kind": "image",
-   "key": "cma-2015.472",
-   "file": ".work/img/cma-2015.472_full.jpg",
+   "key": "aic-11193",
+   "file": ".work/img/aic-11193_full.jpg",
    "crop": [
-    1365,
-    5696,
-    4425,
-    7867
+    900,
+    0,
+    1125,
+    2000
    ],
    "zoom": [
     1.0,
@@ -547,15 +560,15 @@
   {
    "t0": 123.91,
    "t1": 128.83,
-   "note": "not at the center of the universe: full moon over a vast bay, tiny boats",
+   "note": "not at the center of the universe: a star chart with the Milky Way",
    "kind": "image",
-   "key": "cma-1921.410.b",
-   "file": ".work/img/cma-1921.410.b_full.jpg",
+   "key": "ext-cheonsang",
+   "file": ".work/img/ext-cheonsang_full.jpg",
    "crop": [
-    794,
-    0,
-    6281,
-    11166
+    102,
+    61,
+    1074,
+    1909
    ],
    "zoom": [
     1.0,

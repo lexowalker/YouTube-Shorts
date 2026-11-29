@@ -107,9 +107,12 @@ def main():
 
     out = image_path(a.id)
     im.save(out, quality=95)
-    json.dump({"accession": a.id, "title": a.title, "creators": [a.creator], "culture": [], "date": a.date,
-               "license": a.license, "page": a.page, "image_url": a.src if a.src.startswith("http") else a.page},
-              open(out + ".json", "w"), indent=1, ensure_ascii=False)
+    meta = {"accession": a.id, "title": a.title, "creators": [a.creator], "culture": [], "date": a.date,
+            "license": a.license, "page": a.page, "image_url": a.src if a.src.startswith("http") else a.page,
+            # the fields museum.py writes, so scenes.py Shorts and notes.py can use the image by "key"
+            "key": a.id, "maker": a.creator, "credit": a.license, "size": list(im.size)}
+    json.dump(meta, open(out + ".json", "w"), indent=1, ensure_ascii=False)
+    json.dump(meta, open(out[:-len("_full.jpg")] + ".json", "w"), indent=1, ensure_ascii=False)
     print(out, im.size)
 
 

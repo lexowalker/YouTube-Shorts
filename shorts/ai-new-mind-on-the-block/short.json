@@ -218,12 +218,12 @@
     "after": 53.8
    },
    "image": {
-    "key": "aic-34096",
+    "key": "cma-1915.219",
     "x0": 0.1,
-    "y0": 0.0,
-    "h": 1.0
+    "y0": 0.22,
+    "h": 0.75
    },
-   "note": "your religions are built on that: Kinryuzan temple"
+   "note": "your religions are built on that: a bodhisattva enthroned on a subdued elephant"
   },
   {
    "at": {
@@ -239,12 +239,12 @@
     "after": 67.5
    },
    "image": {
-    "key": "aic-24645",
-    "x0": 0.17,
+    "key": "aic-110542",
+    "x0": 0.44,
     "y0": 0.0,
     "h": 1.0
    },
-   "note": "more powerful than all humans, major freakout: the Great Wave over the boats"
+   "note": "more powerful than all humans, major freakout: a colossal wind-up automaton swarmed by tiny people"
   },
   {
    "at": {
@@ -265,13 +265,8 @@
    "at": {
     "seg": 6
    },
-   "image": {
-    "key": "aic-81177",
-    "x0": 0.3,
-    "y0": 0.0,
-    "h": 1.0
-   },
-   "note": "exploit people with a power like that: puppet worked by its handler"
+   "note": "exploit people with a power like that: one woman holding a ring of men on telephone wires",
+   "collage": "exploit"
   },
   {
    "at": {
@@ -292,12 +287,12 @@
     "seg": 9
    },
    "image": {
-    "key": "cma-2015.472",
-    "x0": 0.2,
-    "y0": 0.42,
-    "h": 0.58
+    "key": "aic-11193",
+    "x0": 0.3,
+    "y0": 0.0,
+    "h": 1.0
    },
-   "note": "Dharma, a rebirth of Dharma: Bodhidharma"
+   "note": "Dharma, a rebirth of Dharma: the Buddha teaching"
   },
   {
    "at": {
@@ -312,12 +307,12 @@
     "seg": 10
    },
    "image": {
-    "key": "cma-1921.410.b",
-    "x0": 0.1,
-    "y0": 0.0,
-    "h": 1.0
+    "key": "ext-cheonsang",
+    "x0": 0.08,
+    "y0": 0.03,
+    "h": 0.94
    },
-   "note": "not at the center of the universe: full moon over a vast bay, tiny boats"
+   "note": "not at the center of the universe: a star chart with the Milky Way"
   },
   {
    "at": {
@@ -449,38 +444,55 @@
   "relationships": {
    "pieces": [
     {
-     "img": "aic-23868",
+     "img": "ext-phone-1909",
      "box": [
-      0.08,
-      0.25,
-      0.65,
-      0.75
+      0.12,
+      0.12,
+      0.95,
+      0.88
      ],
      "tone": "bw",
      "pos": [
-      0.3,
-      0.2
+      0.29,
+      0.19
      ],
-     "w": 0.54,
+     "w": 0.5,
      "rot": -4,
      "at": -0.45,
      "from": "left"
     },
     {
-     "img": "cma-1955.557",
-     "box": [
-      0.2,
-      0.1,
-      0.82,
-      0.94
-     ],
-     "tone": "color",
+     "shape": "paper",
+     "color": "#A8322A",
      "pos": [
-      0.77,
+      0.74,
       0.21
      ],
-     "w": 0.38,
+     "w": 0.56,
+     "h": 0.27,
      "rot": 5,
+     "at": {
+      "word": "relationships",
+      "after": 83,
+      "lead": 0.25
+     },
+     "from": "right"
+    },
+    {
+     "img": "ext-metropolis-rotwang",
+     "box": [
+      0.3,
+      0.02,
+      1.0,
+      1.0
+     ],
+     "tone": "bw",
+     "pos": [
+      0.73,
+      0.2
+     ],
+     "w": 0.48,
+     "rot": 3,
      "at": {
       "word": "relationships",
       "after": 83
@@ -488,19 +500,19 @@
      "from": "right"
     },
     {
-     "img": "aic-22934",
+     "img": "ext-phone-1915",
      "box": [
-      0.05,
-      0.15,
-      1.0,
-      0.85
+      0.2,
+      0.12,
+      0.9,
+      0.9
      ],
-     "tone": "color",
+     "tone": "bw",
      "pos": [
-      0.29,
-      0.49
+      0.27,
+      0.465
      ],
-     "w": 0.5,
+     "w": 0.4,
      "rot": 3,
      "at": {
       "word": "let",
@@ -512,10 +524,10 @@
      "shape": "disc",
      "color": "#D8A928",
      "pos": [
-      0.76,
+      0.72,
       0.5
      ],
-     "w": 0.4,
+     "w": 0.44,
      "at": {
       "word": "treasure",
       "after": 89.5,
@@ -524,19 +536,19 @@
      "from": "down"
     },
     {
-     "img": "cma-1963.513",
+     "img": "ext-metropolis-gaze",
      "box": [
       0.1,
-      0.25,
+      0.05,
       0.9,
-      0.85
+      1.0
      ],
-     "tone": "color",
+     "tone": "bw",
      "pos": [
-      0.76,
-      0.51
+      0.73,
+      0.5
      ],
-     "w": 0.44,
+     "w": 0.5,
      "rot": -4,
      "at": {
       "word": "treasure",
@@ -549,19 +561,19 @@
   "both": {
    "pieces": [
     {
-     "img": "aic-77320",
+     "img": "cma-1953.123",
      "box": [
-      0.0,
-      0.0,
+      0.2,
+      0.2,
       0.8,
-      0.62
+      0.66
      ],
      "tone": "color",
      "pos": [
       0.27,
-      0.28
+      0.27
      ],
-     "w": 0.48,
+     "w": 0.46,
      "rot": -3,
      "at": -0.35,
      "from": "left"
@@ -577,7 +589,7 @@
      "tone": "color",
      "pos": [
       0.74,
-      0.3
+      0.29
      ],
      "w": 0.45,
      "rot": 4,
@@ -589,25 +601,40 @@
      "from": "right"
     },
     {
-     "img": "cma-1930.189",
-     "box": [
-      0.35,
-      0.15,
-      1.0,
-      0.85
-     ],
-     "tone": "bw",
+     "shape": "taiji",
      "pos": [
       0.5,
-      0.52
+      0.5
      ],
-     "w": 0.6,
-     "rot": -1.5,
+     "w": 0.4,
+     "rot": -15,
      "at": {
       "word": "both.",
       "after": 109.5,
       "lead": 0.8
      },
+     "from": "down"
+    }
+   ]
+  },
+  "exploit": {
+   "pieces": [
+    {
+     "img": "ext-live-wire",
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "tone": "color",
+     "pos": [
+      0.5,
+      0.335
+     ],
+     "w": 0.8,
+     "rot": -1.5,
+     "at": -0.45,
      "from": "down"
     }
    ]
