@@ -10,9 +10,10 @@ Spec (under "collages" in short.json):
      {"img": "met-45434",                     image key (pipeline/museum.py), or omit for a plain paper shape
       "box": [x0, y0, x1, y1],                the scrap, as fractions of the image
       "tone": "bw" | "color",                 black-and-white (default) or the picture's own colour
-      "shape": "torn" | "cutout" | "disc" | "paper",   torn scrap (default); an object cut out of its plain
-                                              backdrop as one solid shape with a paper margin; a paper disc; a
-                                              plain torn sheet of colour
+      "shape": "torn" | "cutout" | "disc" | "paper" | "taiji",   torn scrap (default); an object cut out of
+                                              its plain backdrop as one solid shape with a paper margin; a paper
+                                              disc; a plain torn sheet of colour; a paper yin-yang ("color" is
+                                              its dark half; turn it with "rot")
       "color": "#B8372B",                     for disc / paper
       "pos": [cx, cy], "w": 0.5,              centre and width as fractions of the frame; "h" too for paper
       "rot": -4,                              degrees
@@ -127,6 +128,27 @@ class Piece:
             s = 4
             m = Image.new("L", (pw * s, ph * s), 0)
             ImageDraw.Draw(m).ellipse([2 * s, 2 * s, pw * s - 2 * s, ph * s - 2 * s], fill=255)
+            alpha = np.asarray(m.resize((pw, ph), Image.LANCZOS), np.float32) / 255
+        elif shape == "taiji":
+            # a yin-yang cut from two papers (ink black and the scraps' off-white), with a thin paper rim
+            ph = pw
+            s = 4
+            n = pw * s
+            c, r = n / 2, n / 2 - 2 * s
+            ri = r - max(5 * s, 0.035 * n)                         # the paper rim
+            dark = Image.new("L", (n, n), 0)
+            d = ImageDraw.Draw(dark)
+            d.pieslice([c - ri, c - ri, c + ri, c + ri], 90, 270, fill=255)             # left half dark
+            d.ellipse([c - ri / 2, c - ri, c + ri / 2, c], fill=255)                    # dark head, top
+            d.ellipse([c - ri / 2, c, c + ri / 2, c + ri], fill=0)                      # light head, bottom
+            e = ri / 7
+            d.ellipse([c - e, c - ri / 2 - e, c + e, c - ri / 2 + e], fill=0)           # light eye in the dark
+            d.ellipse([c - e, c + ri / 2 - e, c + e, c + ri / 2 + e], fill=255)         # dark eye in the light
+            dk = (np.asarray(dark.resize((pw, ph), Image.LANCZOS), np.float32) / 255)[..., None]
+            rgb = PAPER * (1 - dk) + hex_rgb(spec.get("color", "#1b1815")) * dk
+            rgb = rgb + grain(ph, pw, rng, 5)[..., None]
+            m = Image.new("L", (n, n), 0)
+            ImageDraw.Draw(m).ellipse([c - r, c - r, c + r, c + r], fill=255)
             alpha = np.asarray(m.resize((pw, ph), Image.LANCZOS), np.float32) / 255
         elif shape == "paper":
             ph = int(round(spec["h"] * H))
