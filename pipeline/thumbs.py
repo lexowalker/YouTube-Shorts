@@ -177,16 +177,17 @@ def poster(slug, name, pics, text, style, ypos, tilt, size, seam):
             f = ImageFont.truetype(FONT_SEMI if sc >= 0.5 else FONT_MED, max(8, round(sz * sc)))
             tr = round(sz * sc * 0.16) if sc < 0.5 else 0
             plain = l.replace("*", "")
-            out.append((f, tr, f.getlength(plain) + tr * (len(plain) - 1), round(sz * sc)))
+            bb = f.getbbox(plain, anchor="ls")  # ink above and below the baseline: lines are stacked by what is seen
+            out.append((f, tr, f.getlength(plain) + tr * (len(plain) - 1), bb[3] - bb[1], -bb[1]))
         return out
     if not size:
         size = 520
         while max(m[2] for m in measure(size)) > 0.86 * W:
             size -= 4
     ms = measure(size)
-    gaps = [round(0.22 * max(ms[i][3], ms[i + 1][3])) for i in range(len(ms) - 1)]
+    gaps = [round(0.26 * size)] * (len(ms) - 1)  # equal space between the ink of every line
     th = sum(m[3] for m in ms) + sum(gaps)
-    pad = round(size * 0.22)
+    pad = round(size * 0.26)
     bh = th + 2 * pad
     fg, acc = (INK, CINNABAR) if style == "ink" else (OFFWHITE, OCHRE)
     cy = round(ypos * H)
@@ -206,21 +207,21 @@ def poster(slug, name, pics, text, style, ypos, tilt, size, seam):
         for yy_ in (100, 100 + bh):
             d.line([0, yy_, W * 2, yy_], fill=OCHRE + (255,), width=6)
     y = 100 + pad
-    for i, ((sc, l), (f, tr, wid, hgt)) in enumerate(zip(rows, ms)):
+    for i, ((sc, l), (f, tr, wid, hgt, asc)) in enumerate(zip(rows, ms)):
         x = W - wid / 2
         for j, part in enumerate(l.split("*")):
             col = (acc if j % 2 else fg) + (255,)
             if tr:
                 for ch in part:
-                    d.text((x, y + hgt / 2), ch, font=f, fill=col, anchor="lm")
+                    d.text((x, y + asc), ch, font=f, fill=col, anchor="ls")
                     x += f.getlength(ch) + tr
             else:
-                d.text((x, y + hgt / 2), part, font=f, fill=col, anchor="lm")
+                d.text((x, y + asc), part, font=f, fill=col, anchor="ls")
                 x += f.getlength(part)
         if style == "fade" and sc < 0.5:  # hairlines either side of a small letterspaced line
             for x0, x1 in ((W - 0.43 * W, W - wid / 2 - 30), (W + wid / 2 + 30, W + 0.43 * W)):
                 if x1 > x0:
-                    d.line([x0, y + hgt / 2, x1, y + hgt / 2], fill=OCHRE + (200,), width=3)
+                    d.line([x0, y + asc * 0.5, x1, y + asc * 0.5], fill=OCHRE + (200,), width=3)
         y += hgt + (gaps[i] if i < len(gaps) else 0)
     L = L.rotate(tilt, resample=Image.BICUBIC, expand=True)
     img.paste(L, (W // 2 - L.width // 2, cy - L.height // 2), L)
