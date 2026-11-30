@@ -9,12 +9,14 @@
   python3 -I pipeline/thumbs.py cover <slug> <image>
       Book cover, scaled to fill 1080x1920 (centre-cropped), nothing added -> shorts/<slug>/thumbnails/thumbnail_book_cover.jpg
   python3 -I pipeline/thumbs.py poster <slug> <name> --pics <pic> [<pic>] --text "line|a *key* line|line"
-                                 [--style band|ink] [--y 0.5] [--tilt -5] [--size 0] [--seam 0.5]
+                                 [--style band|ink|fade] [--y 0.5] [--tilt -5] [--size 0] [--seam 0.5]
       Message thumbnail for general Shorts: one picture full-bleed, or two split on a slanted seam, with the
       Short's message in big EB Garamond across the middle (*word* = accent colour). A pic is
       head:<program seconds>[@fx,fy,zoom] (a frame of the Short's own colour-converted head shots) or
       img:<image key>[@fx,fy,zoom] (a picture already in the image cache); fx,fy is the point to keep in view.
-      band = off-white text on a slanted ink band; ink = dark text straight on a pale area of the picture.
+      band = off-white text on a slanted ink band; ink = dark text straight on a pale area of the picture;
+      fade = the pictures sink into ink along the seam (the elegant one). A line may start with "<scale>:" to
+      set its size against the main line (0.3:NO LONGER THE); lines under half size are letterspaced.
       -> shorts/<slug>/thumbnails/thumbnail_<name>.jpg
 """
 import argparse, os, subprocess, sys
@@ -160,32 +162,68 @@ def poster(slug, name, pics, text, style, ypos, tilt, size, seam):
         lowfull.paste(low, (0, cut - lap))
         img.paste(lowfull, (0, 0), mask)
     img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2))
-    # the text: fitted to 88% of the width, set on its own layer, then slanted
-    lines = text.split("|")
-    plain = [l.replace("*", "") for l in lines]
+    # the text: each line may start with "<scale>:" (0.3:NO LONGER THE); lines under half size are letterspaced
+    rows = []
+    for l in text.split("|"):
+        head, sep, rest = l.partition(":")
+        try:
+            rows.append((float(head), rest))
+        except ValueError:
+            rows.append((1.0, l))
+
+    def measure(sz):
+        out = []
+        for sc, l in rows:
+            f = ImageFont.truetype(FONT_SEMI if sc >= 0.5 else FONT_MED, max(8, round(sz * sc)))
+            tr = round(sz * sc * 0.16) if sc < 0.5 else 0
+            plain = l.replace("*", "")
+            out.append((f, tr, f.getlength(plain) + tr * (len(plain) - 1), round(sz * sc)))
+        return out
     if not size:
-        size = 400
-        while max(ImageFont.truetype(FONT_SEMI, size).getlength(l) for l in plain) > 0.88 * W:
+        size = 520
+        while max(m[2] for m in measure(size)) > 0.86 * W:
             size -= 4
-    font = ImageFont.truetype(FONT_SEMI, size)
-    lead = round(size * 1.0)
-    bh = lead * len(lines) + round(size * 0.5)
+    ms = measure(size)
+    gaps = [round(0.22 * max(ms[i][3], ms[i + 1][3])) for i in range(len(ms) - 1)]
+    th = sum(m[3] for m in ms) + sum(gaps)
+    pad = round(size * 0.22)
+    bh = th + 2 * pad
+    fg, acc = (INK, CINNABAR) if style == "ink" else (OFFWHITE, OCHRE)
+    cy = round(ypos * H)
+    if style == "fade":
+        # the pictures sink into ink along the slanted seam: no hard band, a soft dark river for the text
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dist = np.abs((yy - cy) + slope * (xx - W / 2)) * math.cos(math.radians(tilt))
+        a = np.clip((bh / 2 + 70 - dist) / 150, 0, 1)
+        a = (a * a * (3 - 2 * a) * 0.97)[..., None]
+        vig = 1 - 0.30 * np.clip(((xx - W / 2) / (W / 2)) ** 2 * 0.6 + ((yy - H / 2) / (H / 2)) ** 4 * 0.8, 0, 1)[..., None]
+        arr = np.asarray(img, np.float32) * vig
+        img = Image.fromarray((arr * (1 - a) + np.array(INK, np.float32) * a).clip(0, 255).astype(np.uint8))
     L = Image.new("RGBA", (W * 2, bh + 200), (0, 0, 0, 0))
     d = ImageDraw.Draw(L)
-    fg, acc = (OFFWHITE, OCHRE) if style == "band" else (INK, CINNABAR)
     if style == "band":
         d.rectangle([0, 100, W * 2, 100 + bh], fill=INK + (242,))
-        for yy in (100, 100 + bh):
-            d.line([0, yy, W * 2, yy], fill=OCHRE + (255,), width=6)
-    for i, l in enumerate(lines):
-        parts = l.split("*")
-        x = W - font.getlength(l.replace("*", "")) / 2
-        y = 100 + round(size * 0.25) + i * lead + lead / 2
-        for j, part in enumerate(parts):
-            d.text((x, y), part, font=font, fill=(acc if j % 2 else fg) + (255,), anchor="lm")
-            x += font.getlength(part)
+        for yy_ in (100, 100 + bh):
+            d.line([0, yy_, W * 2, yy_], fill=OCHRE + (255,), width=6)
+    y = 100 + pad
+    for i, ((sc, l), (f, tr, wid, hgt)) in enumerate(zip(rows, ms)):
+        x = W - wid / 2
+        for j, part in enumerate(l.split("*")):
+            col = (acc if j % 2 else fg) + (255,)
+            if tr:
+                for ch in part:
+                    d.text((x, y + hgt / 2), ch, font=f, fill=col, anchor="lm")
+                    x += f.getlength(ch) + tr
+            else:
+                d.text((x, y + hgt / 2), part, font=f, fill=col, anchor="lm")
+                x += f.getlength(part)
+        if style == "fade" and sc < 0.5:  # hairlines either side of a small letterspaced line
+            for x0, x1 in ((W - 0.43 * W, W - wid / 2 - 30), (W + wid / 2 + 30, W + 0.43 * W)):
+                if x1 > x0:
+                    d.line([x0, y + hgt / 2, x1, y + hgt / 2], fill=OCHRE + (200,), width=3)
+        y += hgt + (gaps[i] if i < len(gaps) else 0)
     L = L.rotate(tilt, resample=Image.BICUBIC, expand=True)
-    img.paste(L, (W // 2 - L.width // 2, round(ypos * H) - L.height // 2), L)
+    img.paste(L, (W // 2 - L.width // 2, cy - L.height // 2), L)
     out_dir = os.path.join(short_dir(slug), "thumbnails")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"thumbnail_{name}.jpg")
@@ -202,7 +240,7 @@ if __name__ == "__main__":
     ap.add_argument("--top", type=int, default=24)
     ap.add_argument("--text", default="Readings from the|Tao Te Ching")
     ap.add_argument("--pics", nargs="+")
-    ap.add_argument("--style", choices=["band", "ink"], default="band")
+    ap.add_argument("--style", choices=["band", "ink", "fade"], default="band")
     ap.add_argument("--y", type=float, default=0.5)
     ap.add_argument("--tilt", type=float, default=-5)
     ap.add_argument("--size", type=int, default=0)
