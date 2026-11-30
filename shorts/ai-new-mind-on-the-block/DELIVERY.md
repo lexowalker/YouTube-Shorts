@@ -107,7 +107,7 @@ No stills from *Her* or *Ex Machina*: they are copyrighted and nothing AI-genera
 - **Audio:** original voice, joins in pauses with 12 ms fades, one static gain (+3.7 dB); −23.8 LUFS, −1.3 dBTP.
 - **Not heard:** I can't listen. The cut was checked by transcribing it twice (medium.en and large-v3), and both read as clean sentences. Joins most worth a listen: 0:00 (the Short starts right after "we're building,"), 1:36.3 ("like that? | The world is", cut straight after "Because"), 1:51.8 ("both. | Dharma is", cut between "but" and "Dharma" with no pause), 0:41.9 ("bodies, | and they're not").
 - **"Our minds"** at 0:48 may be the other speaker's voice answering him; the transcription cannot tell.
-- **Not made:** thumbnails (not in this brief).
+- **Thumbnails:** three options in `thumbnails/`, made with `pipeline/thumbs.py poster`: `thumbnail_1_new_mind.jpg` (his face, "There's a new mind on the block"), `thumbnail_2_smartest.jpg` (his face over the humanoid robot, "No longer the smartest thing on the planet"), `thumbnail_3_our_minds.jpg` (woman with Sophia over the subway platform, "What will AI threaten? Our minds."). Options 2 and 3 use CC BY photos already credited above.
 
 ## 8. Title suggestions
 1. There's a New Mind on the Block (recommended: his own opening words)

@@ -8,12 +8,20 @@
       -> shorts/<slug>/thumbnails/thumbnail_face.jpg
   python3 -I pipeline/thumbs.py cover <slug> <image>
       Book cover, scaled to fill 1080x1920 (centre-cropped), nothing added -> shorts/<slug>/thumbnails/thumbnail_book_cover.jpg
+  python3 -I pipeline/thumbs.py poster <slug> <name> --pics <pic> [<pic>] --text "line|a *key* line|line"
+                                 [--style band|ink] [--y 0.5] [--tilt -5] [--size 0] [--seam 0.5]
+      Message thumbnail for general Shorts: one picture full-bleed, or two split on a slanted seam, with the
+      Short's message in big EB Garamond across the middle (*word* = accent colour). A pic is
+      head:<program seconds>[@fx,fy,zoom] (a frame of the Short's own colour-converted head shots) or
+      img:<image key>[@fx,fy,zoom] (a picture already in the image cache); fx,fy is the point to keep in view.
+      band = off-white text on a slanted ink band; ink = dark text straight on a pale area of the picture.
+      -> shorts/<slug>/thumbnails/thumbnail_<name>.jpg
 """
 import argparse, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import W, H, FONT_SEMI, FONT_MED, OFFWHITE, INK, CINNABAR, work_dir, short_dir, source_path, source_info, head_source
+from common import W, H, FONT_SEMI, FONT_MED, OFFWHITE, INK, CINNABAR, OCHRE, IMG_DIR, work_dir, short_dir, source_path, source_info, head_source
 
 
 def grab(src, t, info):
@@ -113,17 +121,97 @@ def cover_thumb(slug, path):
     print(out, f"source {im.size}", "(low resolution: will look soft at full size)" if im.height < 1200 else "")
 
 
+def _pic(slug, spec):
+    kind, _, rest = spec.partition(":")
+    arg, _, foc = rest.partition("@")
+    fx, fy, zoom = [float(v) for v in foc.split(",")] if foc else (0.5, 0.5, 1.0)
+    if kind == "head":
+        src = os.path.join(work_dir(slug), "head_master.mp4")
+        im = Image.fromarray(grab(src, float(arg), source_info(src)))
+    else:
+        im = Image.open(os.path.join(IMG_DIR, arg + "_full.jpg")).convert("RGB")
+    return im, fx, fy, zoom
+
+
+def _cover(im, bw, bh, fx, fy, zoom):
+    """Fill a bw x bh box, keeping the point (fx, fy) of the picture as near the box centre as the edges allow."""
+    k = max(bw / im.width, bh / im.height) * zoom
+    big = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x = int(min(max(fx * big.width - bw / 2, 0), big.width - bw))
+    y = int(min(max(fy * big.height - bh / 2, 0), big.height - bh))
+    return big.crop((x, y, x + bw, y + bh))
+
+
+def poster(slug, name, pics, text, style, ypos, tilt, size, seam):
+    import math
+    pics = [_pic(slug, s) for s in pics]
+    slope = math.tan(math.radians(-tilt))  # the seam and the text share one slant
+    if len(pics) == 1:
+        img = _cover(pics[0][0], W, H, *pics[0][1:])
+    else:
+        lap = int(abs(slope) * W / 2) + 4
+        cut = round(seam * H)
+        img = Image.new("RGB", (W, H))
+        img.paste(_cover(pics[0][0], W, cut + lap, *pics[0][1:]), (0, 0))
+        low = _cover(pics[1][0], W, H - cut + lap, *pics[1][1:])
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).polygon([(0, cut + slope * W / 2), (W, cut - slope * W / 2), (W, H), (0, H)], fill=255)
+        lowfull = Image.new("RGB", (W, H))
+        lowfull.paste(low, (0, cut - lap))
+        img.paste(lowfull, (0, 0), mask)
+    img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2))
+    # the text: fitted to 88% of the width, set on its own layer, then slanted
+    lines = text.split("|")
+    plain = [l.replace("*", "") for l in lines]
+    if not size:
+        size = 400
+        while max(ImageFont.truetype(FONT_SEMI, size).getlength(l) for l in plain) > 0.88 * W:
+            size -= 4
+    font = ImageFont.truetype(FONT_SEMI, size)
+    lead = round(size * 1.0)
+    bh = lead * len(lines) + round(size * 0.5)
+    L = Image.new("RGBA", (W * 2, bh + 200), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    fg, acc = (OFFWHITE, OCHRE) if style == "band" else (INK, CINNABAR)
+    if style == "band":
+        d.rectangle([0, 100, W * 2, 100 + bh], fill=INK + (242,))
+        for yy in (100, 100 + bh):
+            d.line([0, yy, W * 2, yy], fill=OCHRE + (255,), width=6)
+    for i, l in enumerate(lines):
+        parts = l.split("*")
+        x = W - font.getlength(l.replace("*", "")) / 2
+        y = 100 + round(size * 0.25) + i * lead + lead / 2
+        for j, part in enumerate(parts):
+            d.text((x, y), part, font=font, fill=(acc if j % 2 else fg) + (255,), anchor="lm")
+            x += font.getlength(part)
+    L = L.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    img.paste(L, (W // 2 - L.width // 2, round(ypos * H) - L.height // 2), L)
+    out_dir = os.path.join(short_dir(slug), "thumbnails")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, f"thumbnail_{name}.jpg")
+    img.save(out, quality=95)
+    print(out, f"text {size}px")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["faces", "face", "cover"])
+    ap.add_argument("cmd", choices=["faces", "face", "cover", "poster"])
     ap.add_argument("slug")
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--step", type=float, default=2.0)
     ap.add_argument("--top", type=int, default=24)
     ap.add_argument("--text", default="Readings from the|Tao Te Ching")
+    ap.add_argument("--pics", nargs="+")
+    ap.add_argument("--style", choices=["band", "ink"], default="band")
+    ap.add_argument("--y", type=float, default=0.5)
+    ap.add_argument("--tilt", type=float, default=-5)
+    ap.add_argument("--size", type=int, default=0)
+    ap.add_argument("--seam", type=float, default=0.5)
     a = ap.parse_args()
     if a.cmd == "faces":
         faces(a.slug, a.step, a.top)
+    elif a.cmd == "poster":
+        poster(a.slug, a.arg, a.pics, a.text, a.style, a.y, a.tilt, a.size, a.seam)
     elif a.cmd == "face":
         face_thumb(a.slug, float(a.arg), a.text)
     else:

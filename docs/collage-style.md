@@ -190,3 +190,11 @@ These are creative choices. The reference Short shows one way; it is not a templ
 
 If an idea needs something the pipeline can't do, extend the pipeline (and note it here) rather than drop the
 idea. If something isn't covered by this guide or the brief, ask the user.
+
+## Thumbnails for general Shorts (30 Nov 2026)
+
+When the user asks for thumbnails, offer three options made with `pipeline/thumbs.py poster` (portrait 1080×1920):
+- The Short's message in a few words of big EB Garamond, one accent word, slanted a few degrees so it reads as dynamic.
+- Pictures from the Short itself: a head frame with his eyes to the camera (from `head_master.mp4`, so the colour is already right) and the pictures already cleared for the Short.
+- Either one picture full-bleed with dark text on a pale area (`--style ink`), or two pictures split on a slanted seam with the text on an ink band across the middle (`--style band`). Keep his eyes and the other subject clear of the band.
+- Text stays in the middle band of the frame so YouTube's crops and overlays leave it readable. The words must be his, or a fair compression of them.
