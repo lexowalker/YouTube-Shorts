@@ -23,8 +23,9 @@ In the user's words:
 
 - **Talking head.** Crop, frame and centre every talking-head section the same way, so the head scenes are
   consistent. Restore the natural colours (see "Colour" below).
-- **Images.** Follow the moodboard (`moodboard/`): ancient East Asian iconography, statuary, woodblock prints,
-  scrolls. The moodboard sets the style. Images can come from anywhere, but they must be high quality. Any pan or
+- **Images.** For words about the Tao and the Way, follow the moodboard (`moodboard/`): ancient East Asian
+  iconography, statuary, woodblock prints, scrolls. For modern subjects, use modern imagery (see "Old imagery or
+  modern imagery" below). Images can come from anywhere, but they must be high quality. Any pan or
   zoom is very light and tasteful; too much, or too fast, is disorienting.
 - **The most important thing: the imagery is keyed to the transcript and audio.** Birds' simplicity and
   naturalness → woodblock prints of birds. Disarray in a populace → a bustling city in disarray. Inflaming
@@ -38,6 +39,15 @@ In the user's words:
   "proud that your species is dominant") is not "a temple"; "it could be very good" is not "a crane"; "it's
   probably going to be both" is not "a mountain"; "relationships with these AIs" needs people with machines, not
   a woman with a mirror. Give picture researchers the surrounding lines and this test, not just a subject.
+- **Old imagery or modern imagery: follow what is being said** (the user's note of 30 Nov 2026). The moodboard's
+  classical East Asian world is not a rule for every picture. It is the right language when the words are about
+  the Tao or the Way: simplicity, effectiveness, naturalness, sages, the classics. When the words are about
+  dysfunction or a modern phenomenon (people falling in love with robots, phones, AI), use modern imagery that
+  shows that thing as people know it today: photographs of the 2010s and 2020s, and pictures already in the
+  public mind (the user's examples: *Her*, *Ex Machina*). Constraining a modern dilemma to antique pictures
+  doesn't help: 1900s telephone portraits, a 1926 *Metropolis* still and an 18th-century sumo print were all
+  rejected for lines about AI companions and robot bodies. This holds most of all for the general Shorts cut
+  from the non-Tao videos (see `CLAUDE.md`), and line by line inside the Tao Shorts too.
 - **Collages.** In the style of the reference video (https://youtu.be/CMqw9usH8-8), simpler and smaller, 5–15 s
   each. What the user likes about it: a balance of black-and-white and colour; simple animated movements of the
   pieces; the collage being built up (a background and a couple of images first, then a couple more, then a
@@ -154,7 +164,12 @@ warm skin, a mid-grey sweater, black shelves.
 - Scenes last a few seconds or more (about 3 s at the least; images and collages usually 4–15 s). Scene changes
   are soft dissolves.
 - Image moves are tiny: about 3.5% of zoom across a whole shot, eased in and out.
-- Real, public-domain artworks only, with their sources logged. Nothing AI-generated.
+- Real pictures only, with their sources logged: nothing AI-generated. Classical artworks come from the museum
+  open-access collections (`museum.py`). Modern photographs come from freely licensed sources (Wikimedia Commons:
+  CC0, public domain, CC BY, CC BY-SA) through `ext_image.py`, with the author and licence recorded in
+  `images.json`; CC BY and BY-SA pictures need a credit line in the video description, which `DELIVERY.md` must
+  list. Film stills and other copyrighted pictures are used only when the user supplies or asks for them, and are
+  marked as such in `images.json` so the user can weigh the copyright-claim risk before uploading.
 - The user's caveats in section 1.
 
 ## 4. Yours to decide

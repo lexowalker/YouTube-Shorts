@@ -26,6 +26,20 @@ When the user asks for "a short" in any wording, it is **always** a Reading Shor
 - Teaching-Short audio is the original recording, cut cleanly: joins in pauses with 12 ms fades, de-click only between words, and one static gain to a −1 dBTP peak. Never add denoise, EQ, compression or limiting; that made the first cut sound boxed in. (Reading Shorts keep their approved loudness normalisation; see `docs/reading-style.md`.)
 - Source videos: every reading is on the channel's archive.org items (`pipeline/reading.py find` locates a chapter's). Some sources also arrive as release assets on this repo (e.g. tag `tao45`).
 
+## General Shorts (not from the Tao series)
+
+The channel also has general videos (AI, psychology, Krishnamurti, Castaneda and so on). A Short cut from one of
+those is a **general Short**. As of 30 Nov 2026 these are the main focus, more than the Tao series.
+
+- Made with the `collage-short` skill and pipeline, the same two stages (transcript for approval, then the build),
+  the same subtitles, head framing, audio rules and end card. Reference: `shorts/ai-new-mind-on-the-block/`.
+- **Imagery is different.** Don't constrain a general Short to museums and antique pictures. Use the imagery that
+  conveys what is being said: modern photographs, and pictures in today's public mind, for modern phenomena and
+  dysfunction; Taoist scrolls and classical art only where he is speaking of the Way, simplicity, naturalness.
+  The full rule and the test for every picture are in `docs/collage-style.md`.
+- Slugs name the subject, with no `tao-chN-` prefix. They fill no slot in the release schedule: say so, and still
+  report the schedule's `status` verdict.
+
 ## Release schedule
 
 `docs/release-schedule.xlsx` plans all 243 Shorts: three a week, one chapter a week, chapters 1–81 in order, from Fri 23 Oct 2026 (the Chapter 1 reading) to Wed 10 May 2028.
