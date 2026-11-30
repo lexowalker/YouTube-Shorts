@@ -184,12 +184,24 @@
     "seg": 2
    },
    "image": {
-    "key": "aic-24443",
-    "x0": 0.1,
+    "key": "ext-unitree-g1",
+    "x0": 0.02,
     "y0": 0.0,
     "h": 1.0
    },
-   "note": "not threaten our bodies, not our equals in bodies: sumo wrestlers"
+   "note": "not going to threaten our bodies: a child-sized humanoid robot in front of a big man"
+  },
+  {
+   "at": {
+    "seg": 3
+   },
+   "image": {
+    "key": "ext-drc-hubo",
+    "x0": 0.5,
+    "y0": 0.12,
+    "h": 0.75
+   },
+   "note": "not our equals in terms of bodies yet: three engineers holding a humanoid upright"
   },
   {
    "at": {
@@ -265,8 +277,13 @@
    "at": {
     "seg": 6
    },
-   "note": "exploit people with a power like that: one woman holding a ring of men on telephone wires",
-   "collage": "exploit"
+   "image": {
+    "key": "ext-subway-phones",
+    "x0": 0.03,
+    "y0": 0.0,
+    "h": 1.0
+   },
+   "note": "exploit people with a power like that: a subway platform, every head bowed to a phone"
   },
   {
    "at": {
@@ -444,19 +461,19 @@
   "relationships": {
    "pieces": [
     {
-     "img": "ext-phone-1909",
+     "img": "ext-phone-dark",
      "box": [
-      0.12,
-      0.12,
-      0.95,
-      0.88
+      0,
+      0,
+      1,
+      1
      ],
-     "tone": "bw",
+     "tone": "color",
      "pos": [
-      0.29,
+      0.26,
       0.19
      ],
-     "w": 0.5,
+     "w": 0.46,
      "rot": -4,
      "at": -0.45,
      "from": "left"
@@ -465,11 +482,11 @@
      "shape": "paper",
      "color": "#A8322A",
      "pos": [
-      0.74,
+      0.75,
       0.21
      ],
-     "w": 0.56,
-     "h": 0.27,
+     "w": 0.5,
+     "h": 0.26,
      "rot": 5,
      "at": {
       "word": "relationships",
@@ -479,19 +496,19 @@
      "from": "right"
     },
     {
-     "img": "ext-metropolis-rotwang",
+     "img": "ext-sophia-backstage",
      "box": [
-      0.3,
-      0.02,
-      1.0,
-      1.0
+      0.22,
+      0.05,
+      0.85,
+      0.95
      ],
-     "tone": "bw",
+     "tone": "color",
      "pos": [
-      0.73,
+      0.75,
       0.2
      ],
-     "w": 0.48,
+     "w": 0.43,
      "rot": 3,
      "at": {
       "word": "relationships",
@@ -500,14 +517,14 @@
      "from": "right"
     },
     {
-     "img": "ext-phone-1915",
+     "img": "ext-phone-grip",
      "box": [
-      0.2,
-      0.12,
-      0.9,
-      0.9
+      0.25,
+      0.1,
+      0.75,
+      0.95
      ],
-     "tone": "bw",
+     "tone": "color",
      "pos": [
       0.27,
       0.465
@@ -536,14 +553,14 @@
      "from": "down"
     },
     {
-     "img": "ext-metropolis-gaze",
+     "img": "ext-robonaut-hug",
      "box": [
-      0.1,
-      0.05,
+      0.15,
+      0.12,
       0.9,
-      1.0
+      0.72
      ],
-     "tone": "bw",
+     "tone": "color",
      "pos": [
       0.73,
       0.5
@@ -613,28 +630,6 @@
       "after": 109.5,
       "lead": 0.8
      },
-     "from": "down"
-    }
-   ]
-  },
-  "exploit": {
-   "pieces": [
-    {
-     "img": "ext-live-wire",
-     "box": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-     ],
-     "tone": "color",
-     "pos": [
-      0.5,
-      0.335
-     ],
-     "w": 0.8,
-     "rot": -1.5,
-     "at": -0.45,
      "from": "down"
     }
    ]

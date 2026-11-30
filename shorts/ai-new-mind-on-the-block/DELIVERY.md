@@ -3,7 +3,7 @@
 **File:** `ai-new-mind-on-the-block.mp4`, 1080×1920 (9:16), 30 fps, H.264, AAC 48 kHz. Runs 2:16: 2:12 of speech and a 4 s end card.
 **Source:** *AI Girlfriends & bfs, Models of Consciousness Minds. Is AI Conscious? A Universe of Minds* (7 Mar 2025, archive.org `arredondo-03-07-25-ai-girlfriends-bfs-models-of-consciousness-minds-is-ai-consc`), 35:45–49:57, the section "AI: Powerful New Minds". Head shots are cut from the item's 4K HDR WebM.
 **Release slot:** none. This is not a chapter Short, so it fills none of the 243 slots in `docs/release-schedule.xlsx`; the user asked for a teaching relevant to the present moment, from any video on the channel.
-**Status:** second cut, 29 Nov 2026. The first cut (21 Nov) came back with seven pictures to replace: the user found them related to the words but not capturing their meaning. Their test is now in `docs/collage-style.md`. Awaiting the user's review.
+**Status:** third cut, 30 Nov 2026. The second cut (29 Nov) came back as much better but too antique for a general video: the 1909–1926 telephone and Metropolis pictures, the 1914 Puck cover and the sumo print are replaced with modern photographs. The rule (modern imagery for modern phenomena, classical art where he speaks of the Way) is now in `CLAUDE.md` and `docs/collage-style.md`. Awaiting the user's review.
 **Style:** image-and-collage teaching Short (`docs/collage-style.md`).
 
 ## 1. Title
@@ -48,15 +48,16 @@ Differences from the approved transcript:
 | 0:14.4 – 0:17.5 | head | how are we going to think about ourselves now? |
 | 0:17.5 – 0:26.4 | collage | most intelligent thing on the planet, dominion over the birds and the beasts: an official and an emperor, then geese, a bird and a tiger |
 | 0:26.4 – 0:37.2 | head | now that the AIs are as intelligent... people are going to start freaking out |
-| 0:37.2 – 0:45.8 | image | not threaten our bodies, not our equals in bodies: sumo wrestlers |
+| 0:37.2 – 0:41.9 | image | not going to threaten our bodies: a child-sized humanoid robot in front of a big man (2026 photo) |
+| 0:41.9 – 0:45.8 | image | not our equals in terms of bodies yet: three engineers holding a humanoid upright (2015 photo) |
 | 0:45.8 – 0:49.2 | head | What will they threaten? Our minds. |
 | 0:49.2 – 0:54.7 | image | proud that your species is dominant: a haughty hawk |
 | 0:54.7 – 0:58.1 | image | your religions are built on that: a bodhisattva enthroned on a subdued elephant |
 | 0:58.1 – 1:07.8 | head | consciousness from mind... a mind more powerful than any human |
 | 1:07.8 – 1:16.9 | image | more powerful than all humans, a major freakout: a colossal wind-up automaton swarmed by tiny people |
 | 1:16.9 – 1:22.8 | head | an immediate example... and I can see it |
-| 1:22.8 – 1:32.4 | collage | a woman devoted to her telephone; relationships (Rotwang with his arm round the robot, Metropolis); not let go (a woman clutching her telephone); treasure (Rotwang gazing at the robot) |
-| 1:32.4 – 1:36.3 | collage (one scrap) | exploit people with a power like that: one woman holding a ring of men on telephone wires (Puck, 1914) |
+| 1:22.8 – 1:32.4 | collage | relationships with these AIs / not let go / treasure: a face lit by a phone, a woman head to head with a humanoid robot, a hand gripping a phone, an astronaut hugging a robot (modern photos) |
+| 1:32.4 – 1:36.3 | image | exploit people with a power like that: a subway platform, every head bowed to a phone (2020 photo) |
 | 1:36.3 – 1:44.2 | head | The world is in a major transition |
 | 1:44.2 – 1:51.8 | collage | very good (golden Amida descending), very bad (a demon), both (a paper yin-yang) |
 | 1:51.8 – 1:56.0 | image | Dharma, a rebirth of Dharma: the Buddha teaching (Taima Mandala) |
@@ -64,10 +65,10 @@ Differences from the approved transcript:
 | 2:03.9 – 2:08.8 | image | not at the center of the universe: a Korean star chart with the Milky Way |
 | 2:08.8 – 2:12.3 | head | a little humility, don't you think? |
 
-Head 44%, 7 images, 4 collages.
+Head 44%, 9 images, 3 collages.
 
 ## 6. Images
-All public domain / CC0: the Art Institute of Chicago, the Cleveland Museum of Art, and (for the robots, telephones and star chart) Wikimedia Commons, added with `pipeline/ext_image.py` from the largest thumbnail Commons would serve. The Met's image server refused this session, so no Met works.
+Classical works are public domain / CC0 from the Art Institute of Chicago and the Cleveland Museum of Art. The modern photographs and the star chart are from Wikimedia Commons (CC0, public domain, CC BY or CC BY-SA), added with `pipeline/ext_image.py` from the largest thumbnail Commons would serve. Unsplash and Pexels refuse automated access, and the Met's image server refused this session.
 
 | From | Use | Work | Maker | Date | Licence | Source |
 |---|---|---|---|---|---|---|
@@ -77,25 +78,32 @@ All public domain / CC0: the Art Institute of Chicago, the Cleveland Museum of A
 | 0:22.9 | collage 'dominion' | Wild Geese Flying Across Full Moon | Utagawa Hiroshige 歌川 広重, Japanese, 1797-1858 | late 1830s | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/60321 |
 | 0:23.9 | collage 'dominion' | Japanese white-eye on flowering branch | Utagawa Hiroshige 歌川 広重, Japanese, 1797-1858 | 1830s–1840s | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/19018 |
 | 0:24.6 | collage 'dominion' | Tiger in Wind | Maruyama Ōkyo (Japanese, 1733–1795) | 1800s | CC0 (Cleveland Museum of Art Open Access) | https://clevelandart.org/art/1971.232 |
-| 0:37.2 | image | The Sumo Wrestlers Uzugafuchi Kandayu and Takasaki Ichijuro | Katsushika Hokusai 葛飾 北斎 , Japanese, 1760-1849 | 1783–84 | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/24443 |
+| 0:37.2 | image | Unitree G1 humanoid robot, Goodwood Festival of Speed | Mark | 2026 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Unitree_G1_Humanoid_Robot_-_Goodwood_Festival_of_Speed_(55631834179).jpg |
+| 0:41.9 | image | Team KAIST steadies its humanoid robot, DARPA Robotics Challenge | Office of Naval Research | 2015 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:150605-N-PO203-800_(17913053373).jpg |
 | 0:49.2 | image | A Hawk on a Cliff near a Kiri Tree | Attributed to Torii Kiyomasu I, Japanese, active c | c. 1716 | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/19169 |
 | 0:54.7 | image | Samantabhadra on an Elephant with Two Attendants | Korea, Joseon dynasty (1392–1910) | 1392–1910 | CC0 (Cleveland Museum of Art Open Access) | https://clevelandart.org/art/1915.219 |
 | 1:07.7 | image | Large wind-up automaton of Asahina Saburo | Utagawa Sadahide, Japanese, 1807-1873 | c. 1847/48 | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/110542 |
-| 1:22.8 | collage 'relationships' | Young woman with telephone | Rochester Photo Press (Library of Congress) | 1909 | Public domain (Library of Congress via Wikimedia Commons, PD-old-70-expired) | https://commons.wikimedia.org/wiki/File:Young_woman_with_telephone_LCCN2013647223.jpg |
-| 1:23.5 | collage 'relationships' | Metropolis: Joh Fredersen, Rotwang and the Maschinenmensch (production still) | Horst von Harbou | 1926 | Public domain (Wikimedia Commons, PD-old-70-expired) | https://commons.wikimedia.org/wiki/File:Metropolis_Joh_Fredersen,_Rotwang_and_Maschinenmensch_by_Horst_von_Harbou.jpg |
-| 1:27.4 | collage 'relationships' | Young woman posed with a telephone | Unknown photographer (Library of Congress) | 1915 | Public domain (Library of Congress via Wikimedia Commons, PD-old-70-expired) | https://commons.wikimedia.org/wiki/File:Young_woman_posed_with_a_telephone_LCCN97510172.jpg |
-| 1:30.0 | collage 'relationships' | Metropolis set photograph 14: Rotwang and the Maschinenmensch | Horst von Harbou | 1926 | Public domain (Wikimedia Commons, PD-old-70-expired) | https://commons.wikimedia.org/wiki/File:Horst_von_Harbou_-_Metropolis_set_photograph_14.jpg |
-| 1:32.4 | collage 'exploit' | A Live Wire (cover of Puck, 8 August 1914) | Modest Stein | 1914 | Public domain (Wikimedia Commons, PD-US) | https://commons.wikimedia.org/wiki/File:A_Live_Wire.jpg |
+| 1:22.8 | collage 'relationships' | Person looking at smartphone in the dark | Japanexperterna.se | 2015 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Person_looking_at_smartphone_in_the_dark_(2).jpg |
+| 1:23.5 | collage 'relationships' | Web Summit 2018, backstage with Sophia the robot | Web Summit | 2018 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Backstage_DSC04545_(44867402355).jpg |
+| 1:27.4 | collage 'relationships' | Black smartphone in hand | Dennis Cortés | 2016 | CC0 | https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg |
+| 1:30.0 | collage 'relationships' | Astronaut Sunita Williams hugs Robonaut 2 on the ISS | NASA | 2012 | Public domain | https://commons.wikimedia.org/wiki/File:ISS-32_Sunita_Williams_hugs_Robonaut_2.jpg |
+| 1:32.4 | image | New York subway riders on their smartphones | Billie Grace Ward | 2020 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:NYCS_smartphones_vc.jpg |
 | 1:44.1 | collage 'both' | Welcoming Descent of Amida (Amida Raigō) | Japan, Kamakura period (1185–1333) | 1300–1333 | CC0 (Cleveland Museum of Art Open Access) | https://clevelandart.org/art/1953.123 |
 | 1:46.8 | collage 'both' | Demon Intoning the Name of the Buddha | Suzuki Shōnen (Japanese, 1849–1918) | late 1800s–early 1900s | CC0 (Cleveland Museum of Art Open Access) | https://clevelandart.org/art/1991.77 |
 | 1:51.8 | image | Taima Mandala | Unknown Artist, Japanese, Edo period (1615-1868) | Late 18th century | Public domain (Art Institute of Chicago, CC0) | https://www.artic.edu/artworks/11193 |
 | 2:03.9 | image | Cheonsang yeolcha bunyajido (star chart, woodcut version) | Korea, Joseon dynasty | 16th or 18th century | Public domain (Wikimedia Commons, PD-Art, PD-old-70) | https://commons.wikimedia.org/wiki/File:Cheonsang-yeolcha-bunya-jido_(woodcut_version).png |
 
+**Credit lines.** Five of the modern photographs are Creative Commons and need a credit; paste this in the video description:
+
+> Photos: Mark (CC BY 4.0); Office of Naval Research (CC BY 2.0); Japanexperterna.se (CC BY-SA 2.0); Web Summit (CC BY 2.0); Billie Grace Ward (CC BY 2.0), via Wikimedia Commons. Other images: Art Institute of Chicago, Cleveland Museum of Art, NASA (public domain / CC0).
+
+No stills from *Her* or *Ex Machina*: they are copyrighted and nothing AI-generated or unlicensed goes in without the user supplying it.
+
 ## 7. Notes
 - **Colour:** the 4K file is HLG HDR and was converted with `pipeline/hdr.py` at its standard numbers; `hdr.py check` passes (mean saturation: reference 0.189, raw decode 0.127, rendered 0.203). This video is lit brighter than the one those numbers were fitted to, and he wears a cream shirt, so the head shots are high-key with pinker skin. The 480p archive copy of this video is paler, but the same is true of the 480p copy of the Chapter 3 video against the user's own screenshot of it (saturation 0.148 against 0.210), so the 480p copy is not a valid colour target and nothing was refitted. If the skin looks too pink against the original on the user's screen, a screenshot of this video is needed to refit.
 - **Head framing:** the same full-height 9:16 crop, centred on his face. He sits close to the camera throughout this video, so his beard and shirt are behind the subtitles in every head scene. The subtitles are readable there, but the ochre key word has less contrast on the cream shirt than on the grey sweater of earlier Shorts.
 - **Subtitles:** centred at 73% of the height. No quotation marks: he reads nothing from the book in this passage.
-- **Collages:** dark ground, torn scraps, black-and-white and colour mixed, pieces arriving on their words, nothing below 64% of the height, no piece over a face. The "relationships" collage uses 1909–1926 photographs (telephones, Metropolis) because the user asked for people with robots or phones. The yin-yang is a paper shape drawn by `collage.py` (new `taiji` shape), not an artwork.
+- **Collages:** dark ground, torn scraps, black-and-white and colour mixed, pieces arriving on their words, nothing below 64% of the height, no piece over a face. The "relationships" collage is all modern colour photographs (2012–2018). The yin-yang is a paper shape drawn by `collage.py` (new `taiji` shape), not an artwork.
 - **Audio:** original voice, joins in pauses with 12 ms fades, one static gain (+3.7 dB); −23.8 LUFS, −1.3 dBTP.
 - **Not heard:** I can't listen. The cut was checked by transcribing it twice (medium.en and large-v3), and both read as clean sentences. Joins most worth a listen: 0:00 (the Short starts right after "we're building,"), 1:36.3 ("like that? | The world is", cut straight after "Because"), 1:51.8 ("both. | Dharma is", cut between "but" and "Dharma" with no pause), 0:41.9 ("bodies, | and they're not").
 - **"Our minds"** at 0:48 may be the other speaker's voice answering him; the transcription cannot tell.

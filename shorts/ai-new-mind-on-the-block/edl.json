@@ -225,16 +225,38 @@
   },
   {
    "t0": 37.23,
-   "t1": 45.81,
-   "note": "not threaten our bodies, not our equals in bodies: sumo wrestlers",
+   "t1": 41.93,
+   "note": "not going to threaten our bodies: a child-sized humanoid robot in front of a big man",
    "kind": "image",
-   "key": "aic-24443",
-   "file": ".work/img/aic-24443_full.jpg",
+   "key": "ext-unitree-g1",
+   "file": ".work/img/ext-unitree-g1_full.jpg",
    "crop": [
-    208,
+    77,
     0,
-    1688,
-    3000
+    3236,
+    5752
+   ],
+   "zoom": [
+    1.0,
+    1.035
+   ],
+   "pan": [
+    0,
+    0
+   ]
+  },
+  {
+   "t0": 41.93,
+   "t1": 45.81,
+   "note": "not our equals in terms of bodies yet: three engineers holding a humanoid upright",
+   "kind": "image",
+   "key": "ext-drc-hubo",
+   "file": ".work/img/ext-drc-hubo_full.jpg",
+   "crop": [
+    1920,
+    307,
+    1078,
+    1917
    ],
    "zoom": [
     1.0,
@@ -338,19 +360,19 @@
    "collage": {
     "pieces": [
      {
-      "img": "ext-phone-1909",
+      "img": "ext-phone-dark",
       "box": [
-       0.12,
-       0.12,
-       0.95,
-       0.88
+       0,
+       0,
+       1,
+       1
       ],
-      "tone": "bw",
+      "tone": "color",
       "pos": [
-       0.29,
+       0.26,
        0.19
       ],
-      "w": 0.5,
+      "w": 0.46,
       "rot": -4,
       "at": -0.45,
       "from": "left"
@@ -359,42 +381,42 @@
       "shape": "paper",
       "color": "#A8322A",
       "pos": [
-       0.74,
+       0.75,
        0.21
       ],
-      "w": 0.56,
-      "h": 0.27,
+      "w": 0.5,
+      "h": 0.26,
       "rot": 5,
       "at": 0.46,
       "from": "right"
      },
      {
-      "img": "ext-metropolis-rotwang",
+      "img": "ext-sophia-backstage",
       "box": [
-       0.3,
-       0.02,
-       1.0,
-       1.0
+       0.22,
+       0.05,
+       0.85,
+       0.95
       ],
-      "tone": "bw",
+      "tone": "color",
       "pos": [
-       0.73,
+       0.75,
        0.2
       ],
-      "w": 0.48,
+      "w": 0.43,
       "rot": 3,
       "at": 0.71,
       "from": "right"
      },
      {
-      "img": "ext-phone-1915",
+      "img": "ext-phone-grip",
       "box": [
-       0.2,
-       0.12,
-       0.9,
-       0.9
+       0.25,
+       0.1,
+       0.75,
+       0.95
       ],
-      "tone": "bw",
+      "tone": "color",
       "pos": [
        0.27,
        0.465
@@ -416,14 +438,14 @@
       "from": "down"
      },
      {
-      "img": "ext-metropolis-gaze",
+      "img": "ext-robonaut-hug",
       "box": [
-       0.1,
-       0.05,
+       0.15,
+       0.12,
        0.9,
-       1.0
+       0.72
       ],
-      "tone": "bw",
+      "tone": "color",
       "pos": [
        0.73,
        0.5
@@ -439,31 +461,24 @@
   {
    "t0": 92.41,
    "t1": 96.34,
-   "note": "exploit people with a power like that: one woman holding a ring of men on telephone wires",
-   "kind": "collage",
-   "name": "exploit",
-   "collage": {
-    "pieces": [
-     {
-      "img": "ext-live-wire",
-      "box": [
-       0.0,
-       0.0,
-       1.0,
-       1.0
-      ],
-      "tone": "color",
-      "pos": [
-       0.5,
-       0.335
-      ],
-      "w": 0.8,
-      "rot": -1.5,
-      "at": -0.45,
-      "from": "down"
-     }
-    ]
-   }
+   "note": "exploit people with a power like that: a subway platform, every head bowed to a phone",
+   "kind": "image",
+   "key": "ext-subway-phones",
+   "file": ".work/img/ext-subway-phones_full.jpg",
+   "crop": [
+    115,
+    0,
+    1440,
+    2560
+   ],
+   "zoom": [
+    1.0,
+    1.035
+   ],
+   "pan": [
+    0,
+    0
+   ]
   },
   {
    "t0": 96.34,
