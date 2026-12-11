@@ -39,7 +39,8 @@ encode.py <slug>
   style doc, which also covers `"head_fit"` for sources where his face sits low.
 - **Subtitles at 73%** (`"caption_y": 0.73`), quotation marks around what he reads from the book, collage pieces
   above 64% of the height.
-- **Check the cut** by re-transcribing it, and tell the user which joins to listen to: you can't hear audio.
+- **Check the cut** by re-transcribing it, then `prog.py <slug> --joins` for fillers and false starts left at
+  joins, and tell the user which joins to listen to: you can't hear audio.
 - **Finish:** `DELIVERY.md`, `images.json`, the release schedule (`schedule.py mark` and `status`, see
   `CLAUDE.md`), commit and push, send the mp4, and report differences from the approved transcript.
 

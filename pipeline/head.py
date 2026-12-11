@@ -28,17 +28,21 @@ import hdr
 CAPTION_TOP = 0.68   # top of a two-line subtitle centred at 73% of the height (render.Captions)
 
 
-def extend_below(pic, hc):
-    """pic: (hc, W, 3) float32, the head picture filling the top of the frame. Returns the full (H, W, 3) frame: the
-    strip below continues the colour of the picture's bottom edge (his sweater), defocused, and falls off into
-    shadow. Only the picture's own bottom rows are used, so nothing of his face is ever reflected into the strip, and
-    a hand at the bottom edge is not smeared down into it."""
+STRIP = "s3"   # version of extend_below, part of the head cache key: change it whenever the strip changes
+
+
+def extend_below(pic, hc, med):
+    """pic: (hc, W, 3) float32, the head picture filling the top of the frame; med: (3,) the sweater's colour,
+    measured once for the whole Short (sweater_colour), so the strip never changes colour from frame to frame.
+    Returns the full (H, W, 3) frame: the strip below continues the picture's bottom edge (his sweater), defocused,
+    and falls off into shadow. Only the picture's own bottom rows are used, so nothing of his face is ever reflected
+    into the strip, and a hand at the bottom edge is not smeared down into it."""
     import cv2
     ext = H - hc
     if ext <= 0:
         return pic
+    med = np.float32(med)
     row = pic[hc - 24:hc].mean(0)                        # (W, 3): the picture's bottom edge
-    med = np.median(row, 0)                               # the sweater's colour
     # anything at the edge much lighter or darker than the sweater (a hand, a sleeve in light) is not continued
     off = np.abs((row - med) @ np.float32([0.299, 0.587, 0.114]))
     k = np.clip((off - 20) / 40, 0, 1)[:, None]
@@ -55,6 +59,30 @@ def extend_below(pic, hc):
     d = np.clip((y - hc) / ext, 0, 1)
     shade = (1 - 0.72 * d * d * (3 - 2 * d))[:, None, None]
     return (canvas * (1 - w) + blur * w) * shade
+
+
+def sweater_colour(src, t0, grade, segments, lefts_per_seg, cw, sh, hc):
+    """The colour the strip below the picture falls into: the median of the picture's bottom edge over three frames
+    of every segment, after leaving out pixels far from the first estimate (hands, a sleeve in light). One colour for
+    the whole Short: the per-frame median turned skin-coloured whenever his hands covered half the edge."""
+    import cv2
+    px = []
+    for (s, e), lefts in zip(segments, lefts_per_seg):
+        for q in (0.25, 0.5, 0.75):
+            k = min(len(lefts) - 1, int(q * len(lefts)))
+            x = int(round(lefts[k])) // 2 * 2
+            r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{s + k / FPS - t0:.4f}", "-i", src, "-frames:v", "1",
+                                "-vf", f"crop={cw}:{sh}:{x}:0,{grade}format=rgb24", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                               capture_output=True, check=True).stdout
+            if len(r) < cw * sh * 3:
+                continue
+            fr = np.frombuffer(r[:cw * sh * 3], np.uint8).reshape(sh, cw, 3)
+            pic = cv2.resize(fr, (W, hc), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+            px.append(pic[hc - 24:hc].mean(0))
+    px = np.concatenate(px, 0)
+    m = np.median(px, 0)
+    near = np.abs((px - m) @ np.float32([0.299, 0.587, 0.114])) < 20
+    return np.median(px[near], 0) if near.sum() > 100 else m
 
 
 def measure(slug, spec):
@@ -137,12 +165,22 @@ def main():
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     tracks = face_tracks(a.slug, spec, hinfo, cw)
 
-    jobs, p = [], 0.0
+    jobs, p, all_lefts = [], 0.0, []
     for (s, e), (tt, left, moving) in zip(spec["segments"], tracks):
         f0, f1 = round(p * FPS), round((p + e - s) * FPS)
         p += e - s
-        lefts = np.interp(s + np.arange(f1 - f0) / FPS, tt, left)
-        fitkey = "" if hc == H else f"-fit{hc}"   # full-height keys stay as they were, so caches stay valid
+        all_lefts.append(np.interp(s + np.arange(f1 - f0) / FPS, tt, left))
+    sweater = None
+    if hc < H:
+        sweater = sweater_colour(src, t0, grade, spec["segments"], all_lefts, cw, sh, hc)
+        print(f"strip colour (his sweater): RGB {sweater.round().astype(int).tolist()}")
+    p = 0.0
+    for (s, e), (tt, left, moving), lefts in zip(spec["segments"], tracks, all_lefts):
+        f0, f1 = round(p * FPS), round((p + e - s) * FPS)
+        p += e - s
+        # full-height keys stay as they were, so caches stay valid; a fitted picture's key carries the strip's
+        # version and colour, so a change to either re-renders it
+        fitkey = "" if hc == H else f"-fit{hc}-{STRIP}-{'-'.join(str(int(round(v))) for v in sweater)}"
         key = hashlib.md5(f"v2-{bool(grade)}-{s:.3f}-{e:.3f}-{f1 - f0}-{hdr.LREF}-{hdr.KNEE}-{hdr.WMAX}-{hdr.CON}-{hdr.SAT}-{hdr.PIVOT}-{np.round(lefts).tobytes().hex()[:4000]}{fitkey}".encode()).hexdigest()[:10]
         jobs.append((s, e, f1 - f0, os.path.join(hd, f"{key}.mp4"), lefts, moving or hc < H))
     # the crops used, so hdr.py check can cut the very same picture from the source and compare
@@ -177,7 +215,7 @@ def main():
                 crop = cv2.warpAffine(fr, m, (cw, sh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 pic = cv2.resize(crop, (W, hc), interpolation=cv2.INTER_LANCZOS4)
                 if hc < H:
-                    pic = np.clip(extend_below(pic.astype(np.float32), hc) + 0.5, 0, 255).astype(np.uint8)
+                    pic = np.clip(extend_below(pic.astype(np.float32), hc, sweater) + 0.5, 0, 255).astype(np.uint8)
                 out_p.stdin.write(pic.tobytes())
             out_p.stdin.close()
             out_p.wait()

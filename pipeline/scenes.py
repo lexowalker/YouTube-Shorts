@@ -18,6 +18,7 @@ short.json keys:
                   (default [1.0, 1.035]); "pan": [dx, dy] as fractions of the crop (needs zoom > 1)
   collages        {"<name>": {...}} (see collage.py)
   caption_y, endcard ({"dur", "subtitle"}: the line under his name; default the Tao series line)
+  pause_levels    optional "room": pause and voice levels follow the cut's own quiet level (noisy rooms)
 
 House rules built in: every scene change is a soft 0.4 s dissolve; a dissolve never shows the head from the wrong
 side of an audio join; image moves are eased and tiny (about 3.5% over the whole shot).
@@ -71,13 +72,18 @@ def build(slug):
     dur = sum(s["src_end"] - s["src_start"] for s in segs)
     words = load_words(os.path.join(wd, "words.json"), spec.get("word_fixes", []), spec.get("word_overrides", []))
     env = Env(os.path.join(wd, "prog16k.wav"))
-    # what counts as a pause follows the recording's own room tone: the fixed levels suit the quiet 4K Tao
-    # recordings; a noisier room (e.g. the 2023 1080p conversations, pauses at about -44..-40 dB) raises them
-    # (only when the room tone itself is above the fixed pause level, so the Tao Shorts rebuild unchanged)
+    # what counts as a pause: the fixed levels suit the quiet 4K Tao recordings. A noisier room (e.g. the 2023
+    # 1080p conversations) sets "pause_levels": "room" in short.json, and the levels follow the cut's own quiet
+    # level (its 10th-percentile envelope). Opt-in, so every Short without it builds exactly as before.
     floor = float(np.percentile(env.db, 10))
-    quiet, loud = (floor + 3.0, floor + 8.0) if floor > -46.0 else (-46.0, -41.0)
-    if floor > -46.0:
-        print(f"room tone {floor:.1f} dB: pauses are below {quiet:.1f} dB, voice above {loud:.1f} dB")
+    if spec.get("pause_levels") == "room":
+        quiet, loud = floor + 3.0, floor + 8.0
+        print(f"pause levels from the room: quiet level {floor:.1f} dB, pauses below {quiet:.1f} dB, voice above {loud:.1f} dB")
+    else:
+        quiet, loud = -46.0, -41.0
+        if floor > -46.0:
+            print(f"note: this cut's quiet level is {floor:.1f} dB, above the fixed pause level (-46 dB); "
+                  f"if captions start early after pauses, set \"pause_levels\": \"room\" in short.json")
     words = snap_after_pauses(refine_onsets(words, env, quiet, loud - 1.0), env, quiet, loud)
     P = [dict(w, ps=w["s"], pe=min(w["e"], dur)) for w in words]
 
@@ -321,6 +327,7 @@ def render_range(slug, f0, f1, out):
 def render(slug, jobs):
     wd = work_dir(slug)
     edl = load(slug)
+    build_endcard(edl).save(os.path.join(wd, "endcard_preview.png"))   # to check the card's text without the mp4
     total = round((edl["joins"][-1] + edl["endcard"]["dur"]) * FPS)
     bounds = [round(total * k / jobs) for k in range(jobs + 1)]
     chunks = [(bounds[k], bounds[k + 1], os.path.join(wd, f"chunk_{k}.mp4")) for k in range(jobs)]

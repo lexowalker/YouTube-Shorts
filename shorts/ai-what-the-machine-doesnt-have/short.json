@@ -7,11 +7,11 @@
   ],
   [
    51.93,
-   54.6
+   54.79
   ],
   [
-   212.8,
-   214.13
+   213.265,
+   213.72
   ],
   [
    215.0,
@@ -26,7 +26,7 @@
    237.05
   ],
   [
-   255.69,
+   255.77,
    258.35
   ],
   [
@@ -62,14 +62,14 @@
    300.3
   ],
   [
-   375.2,
+   375.85,
    379.99
   ]
  ],
  "source": {
   "archive_item": "arredondo-10-09-23-knowing-your-self-in-the-age-of-ai-the-limits-of-the-new-age",
   "url": "https://archive.org/details/arredondo-10-09-23-knowing-your-self-in-the-age-of-ai-the-limits-of-the-new-age",
-  "title": "Knowing Your Self in the Age of AI, The Limits of the New Age (10/08/23 Pt.4), 9 Oct 2023",
+  "title": "Knowing Your Self in the Age of AI, The Limits of the New Age (10/08/23 Pt.4), recorded 8 Oct 2023, posted 9 Oct 2023",
   "hires": "the item's 1920x1080 SDR (BT.709, 24 fps) MKV, window 40-382 s (pipeline/fetch_hires.py)"
  },
  "teaching": "AI will soon do everything a human mind can do, and that forces the question of consciousness: the machine cannot be real, alive or conscious, so what do I have that it doesn't? Consciousness. One must know oneself, and oneself is the world.",
@@ -151,79 +151,118 @@
    "why": "'quickly' starts after the 7.90 join (burst at 7.94); whisper put it before the join"
   },
   {
-   "from": 12.6,
-   "to": 13.7,
+   "from": 11.915,
+   "to": 13.015,
    "words": [
     [
      "will",
-     13.4,
-     13.62
+     12.715,
+     12.935
     ],
     [
      "force",
-     13.8,
-     14.0
+     13.115,
+     13.315
     ]
    ],
-   "why": "silence 12.66-13.38, then 'will' 13.42 and 'force' 13.82 in the envelope"
+   "why": "silence 11.975-12.695, then 'will' 12.735 and 'force' 13.135 in the envelope"
   },
   {
-   "from": 35.0,
-   "to": 35.9,
+   "from": 21.4,
+   "to": 21.72,
+   "words": [
+    [
+     "you",
+     21.42,
+     21.5
+    ],
+    [
+     "know.",
+     21.5,
+     21.68
+    ],
+    [
+     "I",
+     21.7,
+     21.74
+    ]
+   ],
+   "why": "a quiet, mumbled 'you know' (-30 to -37 dB) at 21.42-21.68 before 'I'; some transcription passes leave it out. It stays in the sound and off the captions"
+  },
+  {
+   "from": 26.6,
+   "to": 28.1,
+   "words": [
+    [
+     "real.",
+     27.415,
+     27.815
+    ],
+    [
+     "It",
+     28.035,
+     28.115
+    ]
+   ],
+   "why": "'real' starts at 27.415 (source 232.55), after the 27.065 join; whisper put it before the join, so the caption showed 0.5 s early. 'It' starts at 28.035"
+  },
+  {
+   "from": 34.235,
+   "to": 35.135,
    "words": [
     [
      "but",
-     35.66,
-     35.78
+     34.895,
+     35.015
     ],
     [
      "that's",
-     35.8,
-     36.0
+     35.035,
+     35.235
     ]
    ],
-   "why": "'but' starts at 35.66 (source 259.95), after the 35.26 join; whisper put it before the join"
+   "why": "'but' starts at 34.895 (source 259.95), after the 34.495 join; whisper put it before the join"
   },
   {
-   "from": 51.3,
-   "to": 51.6,
+   "from": 50.2,
+   "to": 50.835,
    "words": [
     [
      "But",
-     51.43,
-     51.53
+     50.665,
+     50.765
     ],
     [
      "it's",
-     51.55,
-     51.72
+     50.785,
+     50.955
     ]
    ],
-   "why": "'but' starts at 51.43 (source 284.31), after the 51.39 join"
+   "why": "'But' starts at 50.665 (source 284.31), after the 50.625 join; whisper put it before the join"
   },
   {
-   "from": 57.4,
-   "to": 57.6,
+   "from": 56.6,
+   "to": 57.365,
    "words": [
     [
      "Coming",
-     58.17,
-     58.46
+     57.405,
+     57.695
     ]
    ],
-   "why": "'Coming' starts at 58.17 (source 293.87), after the 58.07 join; whisper put it at the end of the previous segment"
+   "why": "'Coming' starts at 57.405 (source 293.87), after the 57.305 join; the transcriber put it ahead of the envelope's onset"
   },
   {
-   "from": 61.3,
-   "to": 61.4,
+   "from": 60.45,
+   "to": 60.635,
    "words": [
     [
      "start",
-     61.42,
-     61.66
+     60.655,
+     60.895
     ]
    ],
-   "why": "the 's' of 'start' begins at 61.42 (source 298.68), just after the 61.40 join"
+   "why": "the 's' of 'start' begins at 60.655 (source 298.68), just after the 60.635 join"
   }
  ],
  "scenes": [
@@ -260,7 +299,7 @@
   {
    "at": {
     "word": "I",
-    "after": 16
+    "after": 15.3
    },
    "collage": "wake",
    "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
@@ -294,7 +333,7 @@
   {
    "at": {
     "word": "It's",
-    "after": 41
+    "after": 40.3
    },
    "head": true,
    "note": "worth absolutely nothing unless there's consciousness to perceive it"
@@ -377,7 +416,7 @@
      "rot": -3,
      "at": {
       "word": "people",
-      "after": 16
+      "after": 15.3
      },
      "from": "left"
     },
@@ -398,7 +437,7 @@
      "rot": 4,
      "at": {
       "word": "wake",
-      "after": 16
+      "after": 15.3
      },
      "from": "up"
     },
@@ -419,7 +458,7 @@
      "rot": 3,
      "at": {
       "word": "and",
-      "after": 18
+      "after": 17.3
      },
      "from": "right"
     },
@@ -440,7 +479,7 @@
      "rot": 2,
      "at": {
       "word": "plan",
-      "after": 16
+      "after": 15.3
      },
      "from": "right"
     },
@@ -461,7 +500,7 @@
      "rot": -2,
      "at": {
       "word": "design",
-      "after": 16
+      "after": 15.3
      },
      "from": "down"
     }
@@ -505,7 +544,7 @@
      "rot": -4,
      "at": {
       "word": "They",
-      "after": 32
+      "after": 31.3
      },
      "from": "left"
     },
@@ -526,7 +565,7 @@
      "rot": 3,
      "at": {
       "word": "everything",
-      "after": 32
+      "after": 31.3
      },
      "from": "right"
     },
@@ -547,7 +586,7 @@
      "rot": 2,
      "at": {
       "word": "mind",
-      "after": 32
+      "after": 31.3
      },
      "from": "up"
     },
@@ -569,7 +608,7 @@
      "rot": 0,
      "at": {
       "word": "thinking",
-      "after": 37
+      "after": 36.3
      },
      "from": "left"
     },
@@ -591,7 +630,7 @@
      "rot": 0,
      "at": {
       "word": "but",
-      "after": 40
+      "after": 39.3
      },
      "from": "down"
     }
@@ -601,5 +640,6 @@
  "endcard": {
   "dur": 4.0,
   "subtitle": "From “Knowing Your Self in the Age of AI” · 2023"
- }
+ },
+ "pause_levels": "room"
 }

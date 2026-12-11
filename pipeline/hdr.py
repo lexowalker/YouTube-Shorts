@@ -81,16 +81,22 @@ def check(slug, final=False):
     raw decode. The sheet also shows the user's reference of the original (docs/reference/head-colour-original.webp):
     skin should be warm, the sweater mid grey, the shelves black.
     SDR source (BT.709, 8-bit): the source already is the original's colour, so the render must match it. FAIL if
-    any channel's mean is more than 3 levels off, or the mean saturation of lit pixels more than 4% off. Simulated on
-    the first 1080p source: a BT.601/709 matrix mix-up moves saturation by about 5% (means only about 2 levels); a
-    limited/full range mix-up moves the means by up to 6-7 levels and saturation by about 12%; the correct render
-    is within 1.3 levels and 1%. It compares with the closest of three source frames, since
-    a 24 fps source lands within one source frame of the 30 fps render."""
+    the channels move apart (one channel's mean difference more than 0.8 levels from the others'), any channel's
+    mean is more than 3 levels off, or the mean saturation of lit pixels is more than 2.5% off. Measured on six
+    frames of the first 1080p source: a BT.601/709 matrix mix-up shifts blue against red and green (imbalance
+    1.35-1.69 levels; saturation only about -4%, which the render's own +1-2% partly cancels); a limited/full range
+    mix-up moves the means by 3-7 levels and saturation by about 11%. The correct render: imbalance 0.2 (head
+    master) to 0.5 (delivered mp4), means within 2.5 levels, saturation +1.0 to +1.7%. It compares with the
+    closest of three source frames, since a 24 fps source lands within one source frame of the 30 fps render.
+    (The HDR figures above, 0.12 and 0.19-0.20, were measured on the whole frame; the check now measures the top
+    62% of the head crop, which has not been re-measured on a 4K Short.)"""
     import json, os, subprocess, sys
     from PIL import Image
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from common import work_dir, short_dir, REPO, W, H, FPS
     wd = work_dir(slug)
+    if not os.path.exists(os.path.join(wd, "head_crops.json")):
+        sys.exit(f"no {os.path.join(wd, 'head_crops.json')}: run head.py {slug} first (it records the crops it used)")
     hc = json.load(open(os.path.join(wd, "head_crops.json")))
     src, t0, cw, sh, hpic = hc["source"], hc["t0"], hc["cw"], hc["sh"], hc["hc"]
     segs = [g["src"] for g in hc["segments"]]
@@ -127,7 +133,7 @@ def check(slug, final=False):
         mx = x.max(-1)
         return float(((mx - x.min(-1)) / np.maximum(mx, 1e-6))[mx > 0.1].mean())
     video = os.path.join(short_dir(slug), f"{slug}.mp4") if final else os.path.join(wd, "head_master.mp4")
-    done = grab(["-ss", f"{f / FPS:.4f}", "-i", video], "scale=540:960")
+    done = grab(["-ss", f"{(f - 0.25) / FPS:.4f}", "-i", video], "scale=540:960")   # frame f, not f + 1 when f / FPS rounds up
     x = int(round(left)) // 2 * 2
     hdr_src = is_hdr(src)
     rawf = grab(["-ss", f"{ts - t0:.4f}", "-i", src], f"crop={cw}:{sh}:{x}:0,scale=540:{rh}", rh, bt709=not hdr_src)
@@ -162,7 +168,9 @@ def check(slug, final=False):
     s_raw, s_done = sat_lit(r), sat_lit(d)
     print(f"SDR source: mean R,G,B difference (render - source) {dm[0]:+.1f} {dm[1]:+.1f} {dm[2]:+.1f} levels; "
           f"mean saturation source {s_raw:.3f}, render {s_done:.3f} ({100 * (s_done / s_raw - 1):+.1f}%)")
-    if np.abs(dm).max() > 3.0 or abs(s_done / s_raw - 1) > 0.04:
+    imb = float(np.abs(dm - dm.mean()).max())
+    print(f"channel balance: {imb:.2f} levels apart (limit 0.8)")
+    if imb > 0.8 or np.abs(dm).max() > 3.0 or abs(s_done / s_raw - 1) > 0.025:
         sys.exit("FAIL: the head shots do not keep the source's colour (check the colour matrix and range in head.py)")
     print("OK: the head shots keep the source's natural colour")
 

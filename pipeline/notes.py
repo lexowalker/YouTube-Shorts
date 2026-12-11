@@ -17,11 +17,15 @@ def mmss(t):
 slug = sys.argv[1]
 edl = json.load(open(os.path.join(work_dir(slug), "edl.json")))
 print("| # | Source | Short | Opens with |\n|---|---|---|---|")
+# the words heard in each piece, as captioned (word_overrides applied), so a piece that holds only "I think an"
+# says so rather than showing the caption that runs on past its end
+spoken = [w for c in edl["captions"] for w in c["words"]]
 p = 0.0
 for k, s in enumerate(edl["segments"]):
     d = s["src_end"] - s["src_start"]
-    first = next((c["words"][0]["w"] + " " + " ".join(w["w"] for w in c["words"][1:]) for c in edl["captions"] if c["words"][0]["s"] >= p - 0.01), "")
-    print(f"| {k + 1} | {mmss(s['src_start'])} – {mmss(s['src_end'])} | {mmss(p)} – {mmss(p + d)} | \"{first}…\" |")
+    ws = [w["w"] for w in spoken if p - 0.01 <= w["s"] < p + d - 0.01]
+    first = " ".join(ws[:7]) + ("…" if len(ws) > 7 else "")
+    print(f"| {k + 1} | {mmss(s['src_start'])} – {mmss(s['src_end'])} | {mmss(p)} – {mmss(p + d)} | \"{first}\" |")
     p += d
 print(f"| — | — | {mmss(p)} – {mmss(p + edl['endcard']['dur'])} | End card |\n")
 
@@ -41,7 +45,7 @@ if "scenes" in edl:
             m = json.load(open(image_path(key)[:-len("_full.jpg")] + ".json"))
             rows.append({"key": key, "title": m["title"], "maker": m["maker"], "date": m["date"], "license": m["license"],
                          "credit": m["credit"], "page": m["page"], "use": use, "t0": round(t0, 2), "t1": s["t1"], "note": s["note"]})
-            print(f"| {mmss(t0)[:-1]} | {use} | {m['title'][:80]} | {m['maker'][:50]} | {m['date']} | {m['license']} | {m['page']} |")
+            print(f"| {int(round(t0, 1) // 60)}:{round(t0, 1) % 60:04.1f} | {use} | {m['title']} | {m['maker']} | {m['date']} | {m['license']} | {m['page']} |")
     json.dump(rows, open(os.path.join(short_dir(slug), "images.json"), "w"), indent=1, ensure_ascii=False)
     sys.exit()
 print("| Short (s) | Work | Artist / culture | Date | License | Source |\n|---|---|---|---|---|---|")

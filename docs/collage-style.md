@@ -91,8 +91,13 @@ Things learned on the first Short that save time:
   Then print the envelope ±30 ms around every cut point: each should sit at a local minimum. A level well above
   the room tone (louder than about −30 dB) means the cut is inside a word; move it to the nearest dip.
 - **Check the cut by re-transcribing it** (`prog.py`, and once with `--model large-v3 --no-prompt`). If the cut
-  reads as clean sentences, the joins are sound. You can't hear the audio: say so, and list the joins most worth
-  a listen.
+  reads as clean sentences, the sentences are sound. Then run `prog.py <slug> --joins`: an ordinary pass tidies
+  away "uh", doubled words and false starts, so it reads clean even when one is left at a join (on the first 1080p
+  Short it missed an "uh", a doubled "an" and a soft first "one" before "One must"). `--joins` transcribes
+  1.6 s either side of every join with a prompt that makes whisper write those down. The same prompt sometimes
+  invents a doubled "so" or "than", or a closing "Thank you for watching", so confirm each find on the envelope
+  and with a plain pass before re-cutting. You can't hear the audio: say so, and list the joins most worth a
+  listen.
 - **Joins and scenes.** Plan scenes so audio joins fall on a scene change or under an image or collage. A join
   inside a head scene is a visible jump.
 - **Caption timing at joins.** Whisper often puts the first word after a join before the join, or stretches the
@@ -110,26 +115,32 @@ Things learned on the first Short that save time:
 
 ### Older 1080p sources (the 2023 conversations)
 
-Some sources are not the 4K Tao readings: e.g. "Knowing Your Self in the Age of AI" (9 Oct 2023) is a 1080p SDR
+Some sources are not the 4K Tao readings: e.g. "Knowing Your Self in the Age of AI" (recorded 8 Oct 2023, part 4;
+posted 9 Oct) is a 1080p SDR
 (BT.709, 24 fps) conversation with a second person off camera. The pipeline handles them; what differs:
 
 - `fetch_hires.py` takes the item's MKV the same way. `head.py` passes SDR through as BT.709 (no conversion), and
-  `hdr.py check` then proves the head shots keep the source's own colour (each channel's mean within 3 levels,
-  saturation of lit pixels within 4%; a wrong colour matrix fails it at about 5%).
+  `hdr.py check` then proves the head shots keep the source's own colour: the channels must not move apart (a
+  wrong BT.601/709 matrix shifts blue against red and green by 1.35-1.7 levels; the limit is 0.8, the correct
+  render 0.2-0.5), each channel's mean within 3 levels, and lit-pixel saturation within 2.5%.
 - His face sits lower in these frames, so at full height the 73% subtitles cover his mouth and beard. Set
   `"head_fit"` in `short.json` (0.80 on the first one): the picture fills the top of the frame at that fraction of
   the height, and the strip below continues the sweater, softened into shadow, under YouTube's overlay. 0.80 ends
-  the picture where the overlay begins. `head.py <slug> --measure` prints where his face sits in each segment and
+  the picture where the overlay begins. The strip's colour is measured once for the whole Short (from three frames
+  of every segment, leaving out hands), so it never flickers when his hands reach the bottom edge. `head.py <slug> --measure` prints where his face sits in each segment and
   suggests a value from the typical frame; check the moments he leans in on the draft sheets (on the first one
   0.85 still let his beard touch the subtitles there).
-- The room is louder: room tone about −44 dB, right at the fixed pause levels (−46 / −41 dB) that were tuned on
-  the 4K Tao recordings. `scenes.py build` raises those levels from the measured room tone when it is above
-  −46 dB, and says so; Shorts from quieter rooms build as before. Cut points still go at local minima of the envelope (see "Cutting").
+- The room is louder. The cut's quiet level (the 10th percentile of its envelope) is about −44 dB, above the
+  fixed pause levels (−46 / −41 dB) tuned on the 4K Tao recordings, so captions can start early after a pause.
+  Set `"pause_levels": "room"` in `short.json` and `scenes.py build` takes the levels from the cut's own quiet
+  level (it says so; without the setting it only prints a note). Cut points still go at local minima of the
+  envelope (see "Cutting"); a word that runs straight into the next one, with no pause, needs the dip between
+  the two, at 5-10 ms resolution (e.g. "okay, | they": the cut goes after the vowel of "okay").
 - Keep the other speaker out. Their voice is quieter (about −27 dB against his −20) and is transcribed as if it
   were part of his sentences, so check the edges of every range against a spectrogram and the transcript.
 - The end card's default line, "Readings from the Tao Te Ching · Thomas Cleary translation", is wrong for these.
   Set `"endcard": {"subtitle": "From “<talk title>” · <year>"}` in `short.json` (the first one: "From “Knowing
-  Your Self in the Age of AI” · 2023"). Check the card in `.work/<slug>/endcard_preview.png` after the render.
+  Your Self in the Age of AI” · 2023"). `scenes.py render` writes the card to `.work/<slug>/endcard_preview.png`.
 - The transcription prompt (`transcribe.py: PROMPT`) names the Tao Te Ching. It did no harm on the first one (the
   cut re-transcribed cleanly with and without it), but run the check pass with `--no-prompt` as well.
 
@@ -175,7 +186,8 @@ warm skin, a mid-grey sweater, black shelves.
 - Audio is his original voice: joins in pauses with 12 ms fades, one static gain to about −1 dBTP. No denoise, EQ,
   compression or limiting.
 - Every head scene uses the same full-height 9:16 crop centred on his face (`head.py` does this), or for a source
-  where his face sits low, the same crop at `"head_fit"` of the height (see "Older 1080p sources").
+  where his face sits low, a wider crop (the full source height, centred on his face) shown in the top
+  `"head_fit"` of the frame (see "Older 1080p sources").
 - Scenes last a few seconds or more (about 3 s at the least; images and collages usually 4–15 s). Scene changes
   are soft dissolves.
 - Image moves are tiny: about 3.5% of zoom across a whole shot, eased in and out.

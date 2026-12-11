@@ -2,6 +2,11 @@
 
   python3 -I pipeline/prog.py <slug> [--model medium.en]
       -> .work/<slug>/prog16k.wav (the cut, 16 kHz mono) and .work/<slug>/words.json (words in PROGRAM time)
+  python3 -I pipeline/prog.py <slug> --joins
+      -> prints what is heard 1.6 s either side of every join, with a prompt that makes whisper write down "uh",
+         repeated words and false starts (an ordinary pass tidies them away). Writes nothing. The prompt can also
+         make whisper invent a doubled "so" or a closing "Thank you for watching" at a window's edge, so confirm
+         each find on the envelope before re-cutting.
 
 For Shorts cut from many small pieces (pauses, stutters and restarts trimmed out), whisper times words far better on
 the assembled cut than on the source, where it stretches a word across every long pause. scenes.py then treats the
@@ -14,6 +19,8 @@ from common import work_dir, load_spec
 from transcribe import load_audio, PROMPT
 
 SR = 16000
+# Disfluent on purpose: whisper copies the style of its prompt, so it writes down fillers and restarts.
+VERBATIM = "Umm, let me think like, hmm... Okay, here's what I'm, like, thinking. So, so, uh, I, I mean, you know."
 
 
 def assemble(slug):
@@ -42,10 +49,22 @@ def main():
     ap.add_argument("--model", default="medium.en")
     ap.add_argument("--out", default="words.json")
     ap.add_argument("--no-prompt", action="store_true")
+    ap.add_argument("--joins", action="store_true", help="check every join for left-over fillers and restarts")
     a = ap.parse_args()
     x = assemble(a.slug)
     from faster_whisper import WhisperModel
     m = WhisperModel(a.model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
+    if a.joins:
+        t, dur = 0.0, len(x) / SR
+        for a0, b0 in load_spec(a.slug)["segments"][:-1]:
+            t += b0 - a0
+            lo, hi = max(0.0, t - 1.6), min(dur, t + 1.6)
+            segs, _ = m.transcribe(x[int(lo * SR):int(hi * SR)], language="en", word_timestamps=True, beam_size=5,
+                                   initial_prompt=VERBATIM, condition_on_previous_text=False)
+            heard = " ".join(w.word.strip() + (" |" if abs(lo + w.start - t) < 0.12 else "")
+                             for s in segs for w in s.words)
+            print(f"join {t:7.3f} (source {a0:.2f}-{b0:.2f} ends): {heard}", flush=True)
+        return
     segs, _ = m.transcribe(x, language="en", word_timestamps=True, beam_size=5, initial_prompt=None if a.no_prompt else PROMPT)
     words = []
     for s in segs:
