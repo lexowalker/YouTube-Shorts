@@ -81,8 +81,11 @@ def check(slug, final=False):
     raw decode. The sheet also shows the user's reference of the original (docs/reference/head-colour-original.webp):
     skin should be warm, the sweater mid grey, the shelves black.
     SDR source (BT.709, 8-bit): the source already is the original's colour, so the render must match it. FAIL if
-    any channel's mean is more than 3 levels off, or the mean saturation more than 6% off (a wrong colour matrix or
-    range shows up as a shift of 5-15 levels)."""
+    any channel's mean is more than 3 levels off, or the mean saturation of lit pixels more than 4% off. Simulated on
+    the first 1080p source: a BT.601/709 matrix mix-up moves saturation by about 5% (means only about 2 levels); a
+    limited/full range mix-up moves the means by up to 6-7 levels and saturation by about 12%; the correct render
+    is within 1.3 levels and 1%. It compares with the closest of three source frames, since
+    a 24 fps source lands within one source frame of the 30 fps render."""
     import json, os, subprocess, sys
     from PIL import Image
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -119,11 +122,22 @@ def check(slug, final=False):
     def sat(x):
         x = x.astype(np.float32) / 255
         return float(((x.max(-1) - x.min(-1)) / np.maximum(x.max(-1), 1e-6)).mean())
+    def sat_lit(x):
+        x = x.astype(np.float32) / 255
+        mx = x.max(-1)
+        return float(((mx - x.min(-1)) / np.maximum(mx, 1e-6))[mx > 0.1].mean())
     video = os.path.join(short_dir(slug), f"{slug}.mp4") if final else os.path.join(wd, "head_master.mp4")
     done = grab(["-ss", f"{f / FPS:.4f}", "-i", video], "scale=540:960")
     x = int(round(left)) // 2 * 2
     hdr_src = is_hdr(src)
     rawf = grab(["-ss", f"{ts - t0:.4f}", "-i", src], f"crop={cw}:{sh}:{x}:0,scale=540:{rh}", rh, bt709=not hdr_src)
+    if not hdr_src:
+        # a 24 fps source lands within one source frame of a 30 fps render: compare with the closest of the three
+        # (a fast gesture otherwise skews the means)
+        near = [rawf] + [grab(["-ss", f"{ts - t0 + d:.4f}", "-i", src], f"crop={cw}:{sh}:{x}:0,scale=540:{rh}", rh)
+                         for d in (-1 / 24, 1 / 24)]
+        rawf = min(near, key=lambda c: float(np.mean((c[:int(rh * 0.7)].astype(np.float32)
+                                                       - done[:int(rh * 0.7)].astype(np.float32)) ** 2)))
     rawf = np.concatenate([rawf, np.zeros((960 - rh, 540, 3), np.uint8)], 0)
     cmp_h = int(960 * 0.62)          # compare above the subtitles (and above any strip below the picture)
     cols = [rawf, done]
@@ -144,9 +158,11 @@ def check(slug, final=False):
         print("OK: the head shots are converted")
         return
     dm = d.reshape(-1, 3).mean(0) - r.reshape(-1, 3).mean(0)
+    # saturation of lit pixels only: in near-black pixels (max - min) / max is mostly encoding noise
+    s_raw, s_done = sat_lit(r), sat_lit(d)
     print(f"SDR source: mean R,G,B difference (render - source) {dm[0]:+.1f} {dm[1]:+.1f} {dm[2]:+.1f} levels; "
           f"mean saturation source {s_raw:.3f}, render {s_done:.3f} ({100 * (s_done / s_raw - 1):+.1f}%)")
-    if np.abs(dm).max() > 3.0 or abs(s_done / s_raw - 1) > 0.06:
+    if np.abs(dm).max() > 3.0 or abs(s_done / s_raw - 1) > 0.04:
         sys.exit("FAIL: the head shots do not keep the source's colour (check the colour matrix and range in head.py)")
     print("OK: the head shots keep the source's natural colour")
 

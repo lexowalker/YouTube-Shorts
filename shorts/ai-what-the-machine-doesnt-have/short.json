@@ -78,7 +78,7 @@
   0.3,
   0.66
  ],
- "head_fit": 0.85,
+ "head_fit": 0.8,
  "phrases": [
   "I think there's | every *reason",
   "to think that | they will *evolve",
@@ -230,10 +230,118 @@
   {
    "at": 0,
    "head": true,
-   "note": "placeholder"
+   "note": "there's every reason to think they will evolve to an AGI"
   }
  ],
- "collages": {},
+ "collages": {
+  "wake": {
+   "pieces": [
+    {
+     "img": "aic-21161",
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      0.62
+     ],
+     "tone": "bw",
+     "pos": [
+      0.47,
+      0.2
+     ],
+     "w": 0.82,
+     "rot": -2,
+     "at": -0.45,
+     "from": "up",
+     "border": 0
+    },
+    {
+     "img": "met-816216",
+     "box": [
+      0.12,
+      0.37,
+      0.87,
+      0.74
+     ],
+     "tone": "bw",
+     "pos": [
+      0.29,
+      0.51
+     ],
+     "w": 0.5,
+     "rot": -4,
+     "at": {
+      "word": "people",
+      "after": 16
+     },
+     "from": "left"
+    },
+    {
+     "img": "met-56925",
+     "box": [
+      0.0,
+      0.43,
+      1.0,
+      0.94
+     ],
+     "tone": "color",
+     "pos": [
+      0.75,
+      0.33
+     ],
+     "w": 0.4,
+     "rot": 4,
+     "at": {
+      "word": "wake",
+      "after": 16
+     },
+     "from": "right"
+    },
+    {
+     "img": "met-37802",
+     "box": [
+      0.26,
+      0.24,
+      0.74,
+      0.76
+     ],
+     "tone": "color",
+     "pos": [
+      0.74,
+      0.51
+     ],
+     "w": 0.34,
+     "rot": -3,
+     "at": {
+      "word": "plan",
+      "after": 16
+     },
+     "from": "down"
+    },
+    {
+     "img": "cma-1987.39",
+     "box": [
+      0.28,
+      0.33,
+      0.78,
+      0.7
+     ],
+     "tone": "bw",
+     "pos": [
+      0.56,
+      0.12
+     ],
+     "w": 0.5,
+     "rot": 2,
+     "at": {
+      "word": "design",
+      "after": 16
+     },
+     "from": "up"
+    }
+   ]
+  }
+ },
  "endcard": {
   "dur": 4.0
  }

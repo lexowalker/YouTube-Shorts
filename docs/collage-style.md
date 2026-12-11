@@ -115,12 +115,13 @@ Some sources are not the 4K Tao readings: e.g. "Knowing Your Self in the Age of 
 
 - `fetch_hires.py` takes the item's MKV the same way. `head.py` passes SDR through as BT.709 (no conversion), and
   `hdr.py check` then proves the head shots keep the source's own colour (each channel's mean within 3 levels,
-  saturation within 6%).
+  saturation of lit pixels within 4%; a wrong colour matrix fails it at about 5%).
 - His face sits lower in these frames, so at full height the 73% subtitles cover his mouth and beard. Set
-  `"head_fit"` in `short.json` (0.85 on the first one): the picture fills the top of the frame at that fraction of
-  the height, and the strip below continues the sweater, softened into shadow, under YouTube's overlay.
-  `head.py <slug> --measure` prints where his face sits in each segment and suggests a value. Check it on the
-  draft sheets.
+  `"head_fit"` in `short.json` (0.80 on the first one): the picture fills the top of the frame at that fraction of
+  the height, and the strip below continues the sweater, softened into shadow, under YouTube's overlay. 0.80 ends
+  the picture where the overlay begins. `head.py <slug> --measure` prints where his face sits in each segment and
+  suggests a value from the typical frame; check the moments he leans in on the draft sheets (on the first one
+  0.85 still let his beard touch the subtitles there).
 - The room is louder: room tone about −44 dB, right at the fixed pause levels (−46 / −41 dB) that were tuned on
   the 4K Tao recordings. `scenes.py build` raises those levels from the measured room tone when it is above
   −46 dB, and says so; Shorts from quieter rooms build as before. Cut points still go at local minima of the envelope (see "Cutting").
