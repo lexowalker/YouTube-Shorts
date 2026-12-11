@@ -36,7 +36,7 @@
   "use": "collage 'wake'",
   "t0": 16.64,
   "t1": 23.58,
-  "note": "more people will wake up / a plan / a design"
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
  },
  {
   "key": "met-816216",
@@ -49,7 +49,20 @@
   "use": "collage 'wake'",
   "t0": 17.3,
   "t1": 23.58,
-  "note": "more people will wake up / a plan / a design"
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
+ },
+ {
+  "key": "aic-86741",
+  "title": "Bamboo and rising sun",
+  "maker": "Utagawa Kunimaru, Japanese, 1793–1829",
+  "date": "1829",
+  "license": "Public domain (Art Institute of Chicago, CC0)",
+  "credit": "Art Institute of Chicago",
+  "page": "https://www.artic.edu/artworks/86741",
+  "use": "collage 'wake'",
+  "t0": 17.82,
+  "t1": 23.58,
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
  },
  {
   "key": "met-56925",
@@ -60,9 +73,9 @@
   "credit": "The Metropolitan Museum of Art",
   "page": "https://www.metmuseum.org/art/collection/search/56925",
   "use": "collage 'wake'",
-  "t0": 17.82,
+  "t0": 18.38,
   "t1": 23.58,
-  "note": "more people will wake up / a plan / a design"
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
  },
  {
   "key": "met-37802",
@@ -75,7 +88,7 @@
   "use": "collage 'wake'",
   "t0": 20.02,
   "t1": 23.58,
-  "note": "more people will wake up / a plan / a design"
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
  },
  {
   "key": "cma-1987.39",
@@ -88,7 +101,7 @@
   "use": "collage 'wake'",
   "t0": 20.96,
   "t1": 23.58,
-  "note": "more people will wake up / a plan / a design"
+  "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
  },
  {
   "key": "cma-1955.557",
@@ -114,7 +127,7 @@
   "use": "collage 'mind'",
   "t0": 32.6,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "aic-21083",
@@ -127,7 +140,7 @@
   "use": "collage 'mind'",
   "t0": 32.6,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "cma-1990.69",
@@ -140,7 +153,7 @@
   "use": "collage 'mind'",
   "t0": 33.06,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "aic-24388",
@@ -153,7 +166,7 @@
   "use": "collage 'mind'",
   "t0": 33.88,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "met-65397",
@@ -166,7 +179,7 @@
   "use": "collage 'mind'",
   "t0": 38.62,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "met-78191",
@@ -177,9 +190,9 @@
   "credit": "The Metropolitan Museum of Art",
   "page": "https://www.metmuseum.org/art/collection/search/78191",
   "use": "collage 'mind'",
-  "t0": 40.52,
+  "t0": 40.26,
   "t1": 41.79,
-  "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
  },
  {
   "key": "aic-47753",
@@ -195,16 +208,16 @@
   "note": "a big game, a huge game: the Wind and Thunder Gods playing Go"
  },
  {
-  "key": "met-55993",
-  "title": "Station Twenty-six: Nissaka, Sayo no Nakayama, from the Fifty-three Stations of the Tokaido",
-  "maker": "Utagawa Hiroshige",
-  "date": "ca. 1833–34",
+  "key": "met-55281",
+  "title": "Groups of Mountain Climbers (Shojin tozan), from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+  "maker": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
   "license": "Public domain (The Met Open Access, CC0)",
   "credit": "The Metropolitan Museum of Art",
-  "page": "https://www.metmuseum.org/art/collection/search/55993",
+  "page": "https://www.metmuseum.org/art/collection/search/55281",
   "use": "image",
   "t0": 58.07,
   "t1": 63.04,
-  "note": "not an easy thing, but everybody needs to start: the steep Nissaka pass"
+  "note": "not an easy thing, but everybody needs to start: Hokusai's pilgrims on a steep climb, some starting, some resting near the top"
  }
 ]

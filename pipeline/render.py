@@ -10,7 +10,7 @@ The EDL holds:
   shots:    [{t0, t1, kind: head|image, ...}] program-time shots (image: file, crop [x,y,w,h], zoom [a,b], pan [dx])
   captions: [{words: [{w, s, e, key}], lines: [n_first_line_words]}] program-time words
   title:    {text, t0, t1}
-  endcard:  {dur, fade_frames}
+  endcard:  {dur, fade_frames, subtitle (optional; default the Tao series line, "" for none)}
 """
 import json, subprocess, sys, os, math
 import numpy as np
@@ -267,6 +267,9 @@ def x_icon(size, color):
     return out
 
 
+ENDCARD_SUBTITLE = "Readings from the Tao Te Ching · Thomas Cleary translation"
+
+
 def build_endcard(edl):
     ec = edl["endcard"]
     bg = Image.new("RGB", (int(W * 1.03) + 2, int(H * 1.03) + 2), OFFWHITE)
@@ -287,7 +290,11 @@ def build_endcard(edl):
     d.rectangle([cx - seal // 2 + 7, y - 143, cx + seal // 2 - 7, y - 150 + seal - 7], outline=OFFWHITE, width=2)
     d.text((cx, y), "David E. Arredondo", font=name_f, fill=INK, anchor="mm")
     y += 82
-    d.text((cx, y), "Readings from the Tao Te Ching · Thomas Cleary translation", font=sub_f, fill=(0x6B, 0x62, 0x56), anchor="mm")
+    # the line under the name says where the Short comes from; Shorts outside the Tao series set their own
+    # ("endcard": {"subtitle": ...} in short.json), and "" leaves the line out with the layout unchanged
+    sub = ec.get("subtitle", ENDCARD_SUBTITLE)
+    if sub:
+        d.text((cx, y), sub, font=sub_f, fill=(0x6B, 0x62, 0x56), anchor="mm")
     y += 70
     d.line([cx - 60, y, cx + 60, y], fill=(0xB9, 0xAE, 0x9C), width=2)
     y += 90

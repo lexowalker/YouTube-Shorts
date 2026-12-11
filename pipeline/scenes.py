@@ -17,7 +17,7 @@ short.json keys:
                   image: {"key", "x0", "y0", "h"} 9:16 crop as fractions (top-left, height); "zoom": [from, to]
                   (default [1.0, 1.035]); "pan": [dx, dy] as fractions of the crop (needs zoom > 1)
   collages        {"<name>": {...}} (see collage.py)
-  caption_y, endcard
+  caption_y, endcard ({"dur", "subtitle"}: the line under his name; default the Tao series line)
 
 House rules built in: every scene change is a soft 0.4 s dissolve; a dissolve never shows the head from the wrong
 side of an audio join; image moves are eased and tiny (about 3.5% over the whole shot).
@@ -139,7 +139,8 @@ def build(slug):
         assert s["t1"] > s["t0"], f"empty or reversed scene: {s}"
 
     edl = {"slug": slug, "segments": segs, "joins": [round(j, 4) for j in joins], "scenes": scenes, "captions": caps,
-           "endcard": {"dur": spec.get("endcard", {}).get("dur", 4.0), "fade_frames": 15},
+           "endcard": {"dur": spec.get("endcard", {}).get("dur", 4.0), "fade_frames": 15,
+                       **{k: v for k, v in spec.get("endcard", {}).items() if k == "subtitle"}},
            "caption_y": spec.get("caption_y", 0.73)}
     json.dump(edl, open(os.path.join(wd, "edl.json"), "w"), indent=1, ensure_ascii=False)
     portable = json.loads(json.dumps(edl))

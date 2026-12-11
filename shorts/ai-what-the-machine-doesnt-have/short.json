@@ -263,7 +263,7 @@
     "after": 16
    },
    "collage": "wake",
-   "note": "more people will wake up / a plan / a design"
+   "note": "more people will wake up / a plan / a design: dawn over Fuji, the crowd, the rising sun, the rooster, a mandala and its design drawing"
   },
   {
    "at": {
@@ -289,7 +289,7 @@
     "seg": 6
    },
    "collage": "mind",
-   "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+   "note": "everything a human mind can do (the machine, music, painting, writing), thinking (the pensive bodhisattva) and understanding (the Buddha)"
   },
   {
    "at": {
@@ -345,41 +345,62 @@
      "img": "aic-21161",
      "box": [
       0.0,
-      0.0,
+      0.04,
       1.0,
-      0.62
+      0.52
      ],
      "tone": "bw",
      "pos": [
-      0.47,
-      0.2
+      0.37,
+      0.14
      ],
-     "w": 0.82,
-     "rot": -2,
+     "w": 0.68,
+     "rot": -1.5,
      "at": -0.45,
-     "from": "up",
+     "from": "left",
      "border": 0
     },
     {
      "img": "met-816216",
      "box": [
-      0.12,
+      0.13,
       0.37,
-      0.87,
+      0.86,
       0.74
      ],
      "tone": "bw",
      "pos": [
-      0.29,
-      0.51
+      0.27,
+      0.506
      ],
-     "w": 0.5,
-     "rot": -4,
+     "w": 0.47,
+     "rot": -3,
      "at": {
       "word": "people",
       "after": 16
      },
      "from": "left"
+    },
+    {
+     "img": "aic-86741",
+     "box": [
+      0.31,
+      0.27,
+      0.91,
+      0.79
+     ],
+     "tone": "color",
+     "pos": [
+      0.17,
+      0.15
+     ],
+     "w": 0.3,
+     "rot": 4,
+     "at": {
+      "word": "wake",
+      "after": 16
+     },
+     "from": "up"
     },
     {
      "img": "met-56925",
@@ -391,14 +412,14 @@
      ],
      "tone": "color",
      "pos": [
-      0.75,
-      0.33
+      0.775,
+      0.49
      ],
      "w": 0.4,
-     "rot": 4,
+     "rot": 3,
      "at": {
-      "word": "wake",
-      "after": 16
+      "word": "and",
+      "after": 18
      },
      "from": "right"
     },
@@ -412,16 +433,16 @@
      ],
      "tone": "color",
      "pos": [
-      0.74,
-      0.51
+      0.785,
+      0.165
      ],
-     "w": 0.34,
-     "rot": -3,
+     "w": 0.36,
+     "rot": 2,
      "at": {
       "word": "plan",
       "after": 16
      },
-     "from": "down"
+     "from": "right"
     },
     {
      "img": "cma-1987.39",
@@ -433,16 +454,16 @@
      ],
      "tone": "bw",
      "pos": [
-      0.56,
-      0.12
+      0.47,
+      0.285
      ],
-     "w": 0.5,
-     "rot": 2,
+     "w": 0.38,
+     "rot": -2,
      "at": {
       "word": "design",
       "after": 16
      },
-     "from": "up"
+     "from": "down"
     }
    ]
   },
@@ -537,7 +558,7 @@
       0.26,
       0.1,
       0.77,
-      0.9
+      0.885
      ],
      "tone": "bw",
      "pos": [
@@ -559,7 +580,7 @@
       0.12,
       0.08,
       0.87,
-      0.95
+      0.925
      ],
      "tone": "color",
      "pos": [
@@ -569,7 +590,7 @@
      "w": 0.44,
      "rot": 0,
      "at": {
-      "word": "not",
+      "word": "but",
       "after": 40
      },
      "from": "down"
@@ -578,6 +599,7 @@
   }
  },
  "endcard": {
-  "dur": 4.0
+  "dur": 4.0,
+  "subtitle": "From “Knowing Your Self in the Age of AI” · 2023"
  }
 }

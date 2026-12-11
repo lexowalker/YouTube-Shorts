@@ -127,6 +127,11 @@ Some sources are not the 4K Tao readings: e.g. "Knowing Your Self in the Age of 
   −46 dB, and says so; Shorts from quieter rooms build as before. Cut points still go at local minima of the envelope (see "Cutting").
 - Keep the other speaker out. Their voice is quieter (about −27 dB against his −20) and is transcribed as if it
   were part of his sentences, so check the edges of every range against a spectrogram and the transcript.
+- The end card's default line, "Readings from the Tao Te Ching · Thomas Cleary translation", is wrong for these.
+  Set `"endcard": {"subtitle": "From “<talk title>” · <year>"}` in `short.json` (the first one: "From “Knowing
+  Your Self in the Age of AI” · 2023"). Check the card in `.work/<slug>/endcard_preview.png` after the render.
+- The transcription prompt (`transcribe.py: PROMPT`) names the Tao Te Ching. It did no harm on the first one (the
+  cut re-transcribed cleanly with and without it), but run the check pass with `--no-prompt` as well.
 
 ## 3. Fixed: keep these the same in every Short
 
@@ -164,7 +169,9 @@ warm skin, a mid-grey sweater, black shelves.
 ### The rest of the fixed list
 
 - 1080×1920, 30 fps; 2:00–3:00 including the 4 s end card.
-- The end card is the house end card (`render.py: build_endcard`).
+- The end card is the house end card (`render.py: build_endcard`). Only the line under his name changes, and only
+  for a Short from outside the Tao series: set `"endcard": {"subtitle": ...}` in `short.json` to name its source
+  (see "Older 1080p sources"). Tao Shorts leave it out and keep the default line.
 - Audio is his original voice: joins in pauses with 12 ms fades, one static gain to about −1 dBTP. No denoise, EQ,
   compression or limiting.
 - Every head scene uses the same full-height 9:16 crop centred on his face (`head.py` does this), or for a source

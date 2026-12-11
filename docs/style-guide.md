@@ -60,7 +60,7 @@ Capture one main teaching from the video and convey it simply and naturally in a
 ## End card (4 s)
 - The last shot settles, then dissolves into the card over 15 frames. The card holds with a 1.03× to 1.00× zoom-out.
 - Rice-paper background #F4EFE4 and a small cinnabar seal square (#A8473A, the only red).
-- "David E. Arredondo" in EB Garamond SemiBold, with "Readings from the Tao Te Ching · Thomas Cleary translation" beneath it.
+- "David E. Arredondo" in EB Garamond SemiBold, with "Readings from the Tao Te Ching · Thomas Cleary translation" beneath it. A Short from outside the Tao series names its own source on that line (`"endcard": {"subtitle": ...}` in `short.json`; see `docs/collage-style.md`).
 - YouTube @DavidEArredondo and X @davidarredondo, each with a small monochrome icon.
 - Kept in the upper-middle, clear of YouTube's lower-third subscribe prompt.
 
