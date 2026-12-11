@@ -104,7 +104,7 @@ All public domain / CC0 from The Met, the Art Institute of Chicago and the Cleve
 "Poem on Plum" is a 1700s–1800s copy after Yi Hwang's calligraphy, not by his hand.
 
 ## 7. Notes
-- **Colour:** this source is 1080p SDR (BT.709), not the 4K HLG of the Tao recordings. There is nothing to convert, so `head.py` passes it straight through. `hdr.py check` now handles SDR sources: it compares the render with the nearest source frame and measures saturation only on lit pixels. Result: channel means −1.0 / −1.3 / −1.0 levels, lit-pixel saturation +1.0%. The limits are 3 levels and 4%; a wrong colour matrix shows up at about 5%. Verdict: OK.
+- **Colour:** this source is 1080p SDR (BT.709), not the 4K HLG of the Tao recordings. There is nothing to convert, so `head.py` passes it straight through. `hdr.py check` now handles SDR sources: it compares the render with the nearest source frame and measures saturation only on lit pixels. Result on the head shots: channel means −1.0 / −1.3 / −1.0 levels, lit-pixel saturation +1.0%. On the delivered mp4, after the H.264 encode (`--final`): −1.8 / −2.5 / −1.6 levels, +1.7%. The limits are 3 levels and 4%; a wrong colour matrix shows up at about 5%. Verdict: OK on both.
 - **Head framing:** he sits low in this two-person frame. With the usual full-height crop, his beard and mouth were behind the subtitles in every head scene (before-and-after sheet, sent with the mp4). The new `head_fit` setting (0.80 here) scales the picture so it fills the top 80% of the frame. The strip below continues his sweater down into shadow, where YouTube's overlay sits anyway. I tried 0.85 first, and his beard still touched the subtitles at 0:25 and 0:55. When his hand comes up to his chin (0:42, 0:56), the strip no longer copies it downward.
 - **The other speaker:** every range ends before the other speaker comes in. Their voice is about −27 dB against his −20, and none of it is in the cut.
 - **Collages:** dark ground, torn scraps and two cut-out figures, black-and-white and colour mixed, pieces arriving on their words. Nothing sits below 64% of the height, and no piece covers a face.
@@ -115,7 +115,7 @@ All public domain / CC0 from The Met, the Art Institute of Chicago and the Cleve
   - De-click only between words: 78 of 7183 windows, all in pauses.
   - One static gain of −1.40 dB to the −1 dBTP peak.
   - No denoise, EQ, compression or limiting.
-  - Result: −19.7 LUFS, −1.3 dBTP. That is louder than the Tao Shorts' −25 because this recording is hotter. The rule is the same.
+  - Result: −19.7 LUFS, −1.3 dBTP (−1.4 dBTP in the delivered mp4). That is louder than the reference Short's −25.3 LUFS because, at the same −1 dBTP peak, this recording's peaks sit closer to its average level. The rule is the same.
 - **End card:** the house card, with the line under his name changed to "From “Knowing Your Self in the Age of AI” · 2023". The default line, "Readings from the Tao Te Ching · Thomas Cleary translation", would be wrong for this Short. Tao Shorts keep it.
 - **One word to check by ear:** at 0:32.7, the captions follow the approved wording, "They could do everything". Two of three transcriptions hear "They can do" (medium.en without the prompt and large-v3), and all three are unsure of that word (confidence 0.32–0.52). If it is "can", it's a one-word caption fix.
 - **Not heard:** I can't listen. These are the joins most worth a listen:
