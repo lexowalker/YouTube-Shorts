@@ -71,7 +71,14 @@ def build(slug):
     dur = sum(s["src_end"] - s["src_start"] for s in segs)
     words = load_words(os.path.join(wd, "words.json"), spec.get("word_fixes", []), spec.get("word_overrides", []))
     env = Env(os.path.join(wd, "prog16k.wav"))
-    words = snap_after_pauses(refine_onsets(words, env), env)
+    # what counts as a pause follows the recording's own room tone: the fixed levels suit the quiet 4K Tao
+    # recordings; a noisier room (e.g. the 2023 1080p conversations, pauses at about -44..-40 dB) raises them
+    # (only when the room tone itself is above the fixed pause level, so the Tao Shorts rebuild unchanged)
+    floor = float(np.percentile(env.db, 10))
+    quiet, loud = (floor + 3.0, floor + 8.0) if floor > -46.0 else (-46.0, -41.0)
+    if floor > -46.0:
+        print(f"room tone {floor:.1f} dB: pauses are below {quiet:.1f} dB, voice above {loud:.1f} dB")
+    words = snap_after_pauses(refine_onsets(words, env, quiet, loud - 1.0), env, quiet, loud)
     P = [dict(w, ps=w["s"], pe=min(w["e"], dur)) for w in words]
 
     caps, i = [], 0

@@ -70,12 +70,12 @@ Everything runs from the repo root with `python3 -I pipeline/<script>.py <slug>`
 
 | Step | Command | What it does |
 |---|---|---|
-| 4K window | `fetch_hires.py <slug> <webm url> <from> <to>` | Head shots are cut from the item's 4K WebM |
+| Hi-res window | `fetch_hires.py <slug> <url> <from> <to>` | Head shots are cut from the item's 4K WebM (or, for the 2023 conversations, its 1080p MKV; see "Older 1080p sources") |
 | Cut | write `"segments"` in `shorts/<slug>/short.json` | Source pieces in program order, each cut in a real pause |
 | Word timings | `prog.py <slug>` | Cuts the audio as the Short is cut, then transcribes that: word times in program time |
 | Spec | `"phrases"`, `"scenes"`, `"collages"` in `short.json` | Copy the reference spec's shape |
 | Build | `scenes.py build <slug>` | Checks every caption word against the speech; prints the scene list |
-| Head shots | `head.py <slug>` | Same crop for every head scene, HDR converted to natural colour |
+| Head shots | `head.py <slug>` | Same crop for every head scene, HDR converted to natural colour (SDR passes through) |
 | **Colour check** | `hdr.py check <slug>` | **Proves the conversion was applied** (see "Colour") |
 | Draft | `scenes.py draft <slug>` | Contact sheets of every scene and every collage piece, composed as the render will |
 | Audio | `audio.py <slug>` | Original voice, clean joins, one static gain |
@@ -88,11 +88,16 @@ Things learned on the first Short that save time:
 - **Cutting.** Whisper stretches a word across every long pause, so don't trust its times near pauses. Place each
   cut on the audio envelope (`env.py`), in room tone. A quiet "s" or "th" at the end of a word sits near the noise
   floor: the first cut clipped the "s" of "worse". When a word ends in a fricative, leave another 0.3–0.5 s.
+  Then print the envelope ±30 ms around every cut point: each should sit at a local minimum. A level well above
+  the room tone (louder than about −30 dB) means the cut is inside a word; move it to the nearest dip.
 - **Check the cut by re-transcribing it** (`prog.py`, and once with `--model large-v3 --no-prompt`). If the cut
   reads as clean sentences, the joins are sound. You can't hear the audio: say so, and list the joins most worth
   a listen.
 - **Joins and scenes.** Plan scenes so audio joins fall on a scene change or under an image or collage. A join
   inside a head scene is a visible jump.
+- **Caption timing at joins.** Whisper often puts the first word after a join before the join, or stretches the
+  last word before it. After `scenes.py build`, list every caption word within 0.15 s of a join, find the real
+  onset on the envelope, and pin it with `"word_overrides"` (program time, with a `"why"`).
 - **Reading close-ups.** When he leans in to read from the book his face fills the frame and his beard reaches
   the subtitle area. Put those lines under an image.
 - **Picture research** is a good job for a helper agent: give it the lines, the thing each line names, and the
@@ -102,6 +107,25 @@ Things learned on the first Short that save time:
   the user has given a reference for; don't judge it by eye from small stills (see "Colour").
 - **Finishing.** Write `DELIVERY.md` and `images.json` (every work's title, maker, date, licence and URL), mark
   the release schedule (see `CLAUDE.md`), commit, push, and send the mp4.
+
+### Older 1080p sources (the 2023 conversations)
+
+Some sources are not the 4K Tao readings: e.g. "Knowing Your Self in the Age of AI" (9 Oct 2023) is a 1080p SDR
+(BT.709, 24 fps) conversation with a second person off camera. The pipeline handles them; what differs:
+
+- `fetch_hires.py` takes the item's MKV the same way. `head.py` passes SDR through as BT.709 (no conversion), and
+  `hdr.py check` then proves the head shots keep the source's own colour (each channel's mean within 3 levels,
+  saturation within 6%).
+- His face sits lower in these frames, so at full height the 73% subtitles cover his mouth and beard. Set
+  `"head_fit"` in `short.json` (0.85 on the first one): the picture fills the top of the frame at that fraction of
+  the height, and the strip below continues the sweater, softened into shadow, under YouTube's overlay.
+  `head.py <slug> --measure` prints where his face sits in each segment and suggests a value. Check it on the
+  draft sheets.
+- The room is louder: room tone about −44 dB, right at the fixed pause levels (−46 / −41 dB) that were tuned on
+  the 4K Tao recordings. `scenes.py build` raises those levels from the measured room tone when it is above
+  −46 dB, and says so; Shorts from quieter rooms build as before. Cut points still go at local minima of the envelope (see "Cutting").
+- Keep the other speaker out. Their voice is quieter (about −27 dB against his −20) and is transcribed as if it
+  were part of his sentences, so check the edges of every range against a spectrogram and the transcript.
 
 ## 3. Fixed: keep these the same in every Short
 
@@ -142,7 +166,8 @@ warm skin, a mid-grey sweater, black shelves.
 - The end card is the house end card (`render.py: build_endcard`).
 - Audio is his original voice: joins in pauses with 12 ms fades, one static gain to about −1 dBTP. No denoise, EQ,
   compression or limiting.
-- Every head scene uses the same full-height 9:16 crop centred on his face (`head.py` does this).
+- Every head scene uses the same full-height 9:16 crop centred on his face (`head.py` does this), or for a source
+  where his face sits low, the same crop at `"head_fit"` of the height (see "Older 1080p sources").
 - Scenes last a few seconds or more (about 3 s at the least; images and collages usually 4–15 s). Scene changes
   are soft dissolves.
 - Image moves are tiny: about 3.5% of zoom across a whole shot, eased in and out.

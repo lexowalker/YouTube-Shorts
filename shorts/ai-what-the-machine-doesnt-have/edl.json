@@ -1,0 +1,1778 @@
+{
+ "slug": "ai-what-the-machine-doesnt-have",
+ "segments": [
+  {
+   "src_start": 42.95,
+   "src_end": 50.85
+  },
+  {
+   "src_start": 51.93,
+   "src_end": 54.6
+  },
+  {
+   "src_start": 212.8,
+   "src_end": 214.13
+  },
+  {
+   "src_start": 215.0,
+   "src_end": 226.68
+  },
+  {
+   "src_start": 226.78,
+   "src_end": 230.95
+  },
+  {
+   "src_start": 232.2,
+   "src_end": 237.05
+  },
+  {
+   "src_start": 255.69,
+   "src_end": 258.35
+  },
+  {
+   "src_start": 259.55,
+   "src_end": 265.68
+  },
+  {
+   "src_start": 273.65,
+   "src_end": 279.71
+  },
+  {
+   "src_start": 279.76,
+   "src_end": 283.7
+  },
+  {
+   "src_start": 284.27,
+   "src_end": 286.95
+  },
+  {
+   "src_start": 288.45,
+   "src_end": 292.45
+  },
+  {
+   "src_start": 293.77,
+   "src_end": 295.95
+  },
+  {
+   "src_start": 296.6,
+   "src_end": 297.75
+  },
+  {
+   "src_start": 298.66,
+   "src_end": 300.3
+  },
+  {
+   "src_start": 375.2,
+   "src_end": 379.99
+  }
+ ],
+ "joins": [
+  0.0,
+  7.9,
+  10.57,
+  11.9,
+  23.58,
+  27.75,
+  32.6,
+  35.26,
+  41.39,
+  47.45,
+  51.39,
+  54.07,
+  58.07,
+  60.25,
+  61.4,
+  63.04,
+  67.83
+ ],
+ "scenes": [
+  {
+   "t0": 0.0,
+   "t1": 67.83,
+   "note": "placeholder",
+   "kind": "head"
+  }
+ ],
+ "captions": [
+  {
+   "words": [
+    {
+     "w": "I",
+     "s": 0.4,
+     "e": 0.62,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 0.62,
+     "e": 0.78,
+     "key": false
+    },
+    {
+     "w": "there's",
+     "s": 0.78,
+     "e": 0.94,
+     "key": false
+    },
+    {
+     "w": "every",
+     "s": 0.94,
+     "e": 1.12,
+     "key": false
+    },
+    {
+     "w": "reason",
+     "s": 1.12,
+     "e": 1.4,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 1.4
+  },
+  {
+   "words": [
+    {
+     "w": "to",
+     "s": 1.4,
+     "e": 1.56,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 1.56,
+     "e": 1.72,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 1.72,
+     "e": 1.88,
+     "key": false
+    },
+    {
+     "w": "they",
+     "s": 1.89,
+     "e": 2.0,
+     "key": false
+    },
+    {
+     "w": "will",
+     "s": 2.0,
+     "e": 2.08,
+     "key": false
+    },
+    {
+     "w": "evolve",
+     "s": 2.08,
+     "e": 3.0,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 3.0
+  },
+  {
+   "words": [
+    {
+     "w": "to",
+     "s": 3.0,
+     "e": 3.26,
+     "key": false
+    },
+    {
+     "w": "an",
+     "s": 3.26,
+     "e": 3.38,
+     "key": false
+    },
+    {
+     "w": "AGI,",
+     "s": 3.38,
+     "e": 3.94,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 4.28
+  },
+  {
+   "words": [
+    {
+     "w": "an",
+     "s": 4.28,
+     "e": 4.34,
+     "key": false
+    },
+    {
+     "w": "artificial",
+     "s": 4.34,
+     "e": 4.68,
+     "key": false
+    },
+    {
+     "w": "general",
+     "s": 4.68,
+     "e": 5.16,
+     "key": false
+    },
+    {
+     "w": "intelligence.",
+     "s": 5.16,
+     "e": 5.68,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 5.7
+  },
+  {
+   "words": [
+    {
+     "w": "That's",
+     "s": 5.7,
+     "e": 6.0,
+     "key": false
+    },
+    {
+     "w": "what",
+     "s": 6.0,
+     "e": 6.1,
+     "key": false
+    },
+    {
+     "w": "it",
+     "s": 6.1,
+     "e": 6.24,
+     "key": false
+    },
+    {
+     "w": "looks",
+     "s": 6.24,
+     "e": 6.4,
+     "key": true
+    },
+    {
+     "w": "like,",
+     "s": 6.4,
+     "e": 6.64,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 6.64
+  },
+  {
+   "words": [
+    {
+     "w": "and",
+     "s": 6.64,
+     "e": 6.76,
+     "key": false
+    },
+    {
+     "w": "it's",
+     "s": 6.76,
+     "e": 6.94,
+     "key": false
+    },
+    {
+     "w": "happening",
+     "s": 6.94,
+     "e": 7.16,
+     "key": false
+    },
+    {
+     "w": "much",
+     "s": 7.16,
+     "e": 7.4,
+     "key": false
+    },
+    {
+     "w": "more",
+     "s": 7.4,
+     "e": 7.78,
+     "key": false
+    },
+    {
+     "w": "quickly",
+     "s": 7.93,
+     "e": 8.24,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 8.66
+  },
+  {
+   "words": [
+    {
+     "w": "than",
+     "s": 8.66,
+     "e": 9.16,
+     "key": false
+    },
+    {
+     "w": "what",
+     "s": 9.16,
+     "e": 9.58,
+     "key": false
+    },
+    {
+     "w": "people",
+     "s": 9.58,
+     "e": 9.86,
+     "key": false
+    },
+    {
+     "w": "expected.",
+     "s": 9.86,
+     "e": 10.38,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 10.69
+  },
+  {
+   "words": [
+    {
+     "w": "I",
+     "s": 10.69,
+     "e": 11.22,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 11.22,
+     "e": 11.44,
+     "key": false
+    },
+    {
+     "w": "an",
+     "s": 11.44,
+     "e": 12.0,
+     "key": false
+    },
+    {
+     "w": "AGI",
+     "s": 12.0,
+     "e": 12.62,
+     "key": true
+    },
+    {
+     "w": "will",
+     "s": 13.4,
+     "e": 13.62,
+     "key": false
+    },
+    {
+     "w": "force",
+     "s": 13.8,
+     "e": 14.0,
+     "key": false
+    },
+    {
+     "w": "the",
+     "s": 14.0,
+     "e": 14.22,
+     "key": false
+    },
+    {
+     "w": "issue",
+     "s": 14.22,
+     "e": 14.44,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    4
+   ],
+   "t_off": 14.44
+  },
+  {
+   "words": [
+    {
+     "w": "of",
+     "s": 14.44,
+     "e": 14.66,
+     "key": false
+    },
+    {
+     "w": "consciousness",
+     "s": 14.66,
+     "e": 14.98,
+     "key": true
+    },
+    {
+     "w": "for",
+     "s": 14.98,
+     "e": 15.28,
+     "key": false
+    },
+    {
+     "w": "humans.",
+     "s": 15.32,
+     "e": 15.64,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 16.14
+  },
+  {
+   "words": [
+    {
+     "w": "I",
+     "s": 16.64,
+     "e": 16.74,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 16.74,
+     "e": 16.92,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 16.92,
+     "e": 17.12,
+     "key": false
+    },
+    {
+     "w": "more",
+     "s": 17.12,
+     "e": 17.3,
+     "key": false
+    },
+    {
+     "w": "people",
+     "s": 17.3,
+     "e": 17.6,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 17.6
+  },
+  {
+   "words": [
+    {
+     "w": "will",
+     "s": 17.6,
+     "e": 17.82,
+     "key": false
+    },
+    {
+     "w": "wake",
+     "s": 17.82,
+     "e": 18.0,
+     "key": true
+    },
+    {
+     "w": "up,",
+     "s": 18.0,
+     "e": 18.38,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 18.38
+  },
+  {
+   "words": [
+    {
+     "w": "and",
+     "s": 18.38,
+     "e": 18.52,
+     "key": false
+    },
+    {
+     "w": "I",
+     "s": 18.52,
+     "e": 18.66,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 18.66,
+     "e": 18.8,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 18.8,
+     "e": 18.98,
+     "key": false
+    },
+    {
+     "w": "may",
+     "s": 18.98,
+     "e": 19.18,
+     "key": false
+    },
+    {
+     "w": "be",
+     "s": 19.18,
+     "e": 19.34,
+     "key": false
+    },
+    {
+     "w": "part",
+     "s": 19.34,
+     "e": 19.52,
+     "key": false
+    },
+    {
+     "w": "of",
+     "s": 19.52,
+     "e": 19.74,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 19.74,
+     "e": 20.02,
+     "key": false
+    },
+    {
+     "w": "plan",
+     "s": 20.02,
+     "e": 20.38,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    4
+   ],
+   "t_off": 20.38
+  },
+  {
+   "words": [
+    {
+     "w": "or",
+     "s": 20.38,
+     "e": 20.8,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 20.8,
+     "e": 20.96,
+     "key": false
+    },
+    {
+     "w": "design",
+     "s": 20.96,
+     "e": 21.34,
+     "key": true
+    },
+    {
+     "w": "or",
+     "s": 21.34,
+     "e": 21.5,
+     "key": false
+    },
+    {
+     "w": "who",
+     "s": 21.5,
+     "e": 21.64,
+     "key": false
+    },
+    {
+     "w": "knows,",
+     "s": 21.64,
+     "e": 21.98,
+     "key": false
+    }
+   ],
+   "fillers": [
+    {
+     "w": "you",
+     "s": 22.16,
+     "e": 22.2,
+     "key": false
+    },
+    {
+     "w": "know,",
+     "s": 22.2,
+     "e": 22.38,
+     "key": false
+    }
+   ],
+   "lines": [
+    3
+   ],
+   "t_off": 22.4
+  },
+  {
+   "words": [
+    {
+     "w": "I",
+     "s": 22.4,
+     "e": 22.44,
+     "key": false
+    },
+    {
+     "w": "don't",
+     "s": 22.44,
+     "e": 22.56,
+     "key": false
+    },
+    {
+     "w": "want",
+     "s": 22.56,
+     "e": 22.72,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 22.72,
+     "e": 22.82,
+     "key": false
+    },
+    {
+     "w": "get",
+     "s": 22.82,
+     "e": 23.1,
+     "key": false
+    },
+    {
+     "w": "into",
+     "s": 23.1,
+     "e": 23.28,
+     "key": false
+    },
+    {
+     "w": "all",
+     "s": 23.28,
+     "e": 23.4,
+     "key": false
+    },
+    {
+     "w": "that,",
+     "s": 23.4,
+     "e": 23.56,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    5
+   ],
+   "t_off": 23.98
+  },
+  {
+   "words": [
+    {
+     "w": "but",
+     "s": 23.98,
+     "e": 24.1,
+     "key": false
+    },
+    {
+     "w": "think",
+     "s": 24.1,
+     "e": 24.26,
+     "key": true
+    },
+    {
+     "w": "about",
+     "s": 24.26,
+     "e": 24.46,
+     "key": false
+    },
+    {
+     "w": "it.",
+     "s": 24.46,
+     "e": 24.66,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 24.88
+  },
+  {
+   "words": [
+    {
+     "w": "This",
+     "s": 24.88,
+     "e": 25.1,
+     "key": false
+    },
+    {
+     "w": "machine",
+     "s": 25.1,
+     "e": 25.34,
+     "key": true
+    },
+    {
+     "w": "can",
+     "s": 25.34,
+     "e": 25.54,
+     "key": false
+    },
+    {
+     "w": "do",
+     "s": 25.54,
+     "e": 25.68,
+     "key": false
+    },
+    {
+     "w": "everything",
+     "s": 25.68,
+     "e": 26.14,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 26.14
+  },
+  {
+   "words": [
+    {
+     "w": "except",
+     "s": 26.14,
+     "e": 26.48,
+     "key": false
+    },
+    {
+     "w": "it",
+     "s": 26.48,
+     "e": 26.72,
+     "key": false
+    },
+    {
+     "w": "can't",
+     "s": 26.72,
+     "e": 27.06,
+     "key": false
+    },
+    {
+     "w": "be",
+     "s": 27.06,
+     "e": 27.56,
+     "key": false
+    },
+    {
+     "w": "real.",
+     "s": 27.56,
+     "e": 28.12,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 28.12
+  },
+  {
+   "words": [
+    {
+     "w": "It",
+     "s": 28.12,
+     "e": 28.8,
+     "key": false
+    },
+    {
+     "w": "can't",
+     "s": 28.8,
+     "e": 29.12,
+     "key": false
+    },
+    {
+     "w": "be",
+     "s": 29.12,
+     "e": 29.36,
+     "key": false
+    },
+    {
+     "w": "alive.",
+     "s": 29.36,
+     "e": 29.9,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 30.14
+  },
+  {
+   "words": [
+    {
+     "w": "It",
+     "s": 30.14,
+     "e": 30.16,
+     "key": false
+    },
+    {
+     "w": "cannot",
+     "s": 30.16,
+     "e": 30.44,
+     "key": false
+    },
+    {
+     "w": "be",
+     "s": 30.44,
+     "e": 31.42,
+     "key": false
+    },
+    {
+     "w": "conscious.",
+     "s": 31.79,
+     "e": 32.2,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 32.6
+  },
+  {
+   "words": [
+    {
+     "w": "They",
+     "s": 32.6,
+     "e": 32.76,
+     "key": false
+    },
+    {
+     "w": "could",
+     "s": 32.76,
+     "e": 32.92,
+     "key": false
+    },
+    {
+     "w": "do",
+     "s": 32.92,
+     "e": 33.06,
+     "key": false
+    },
+    {
+     "w": "everything",
+     "s": 33.06,
+     "e": 33.38,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 33.38
+  },
+  {
+   "words": [
+    {
+     "w": "that",
+     "s": 33.38,
+     "e": 33.56,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 33.56,
+     "e": 33.66,
+     "key": false
+    },
+    {
+     "w": "human",
+     "s": 33.66,
+     "e": 33.88,
+     "key": false
+    },
+    {
+     "w": "mind",
+     "s": 33.88,
+     "e": 34.24,
+     "key": true
+    },
+    {
+     "w": "can",
+     "s": 34.24,
+     "e": 34.6,
+     "key": false
+    },
+    {
+     "w": "do,",
+     "s": 34.6,
+     "e": 35.0,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 35.5
+  },
+  {
+   "words": [
+    {
+     "w": "but",
+     "s": 35.62,
+     "e": 35.78,
+     "key": false
+    },
+    {
+     "w": "that's",
+     "s": 35.8,
+     "e": 36.0,
+     "key": false
+    },
+    {
+     "w": "all.",
+     "s": 36.02,
+     "e": 36.34,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 36.84
+  },
+  {
+   "words": [
+    {
+     "w": "So",
+     "s": 37.42,
+     "e": 37.52,
+     "key": false
+    },
+    {
+     "w": "it's",
+     "s": 37.52,
+     "e": 37.66,
+     "key": false
+    },
+    {
+     "w": "just",
+     "s": 37.66,
+     "e": 37.78,
+     "key": false
+    },
+    {
+     "w": "going",
+     "s": 37.78,
+     "e": 37.9,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 37.9,
+     "e": 37.98,
+     "key": false
+    },
+    {
+     "w": "replace",
+     "s": 37.98,
+     "e": 38.28,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    5
+   ],
+   "t_off": 38.28
+  },
+  {
+   "words": [
+    {
+     "w": "human",
+     "s": 38.28,
+     "e": 38.62,
+     "key": false
+    },
+    {
+     "w": "thinking",
+     "s": 38.62,
+     "e": 39.18,
+     "key": true
+    },
+    {
+     "w": "in",
+     "s": 39.18,
+     "e": 39.64,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 39.64,
+     "e": 39.84,
+     "key": false
+    },
+    {
+     "w": "way,",
+     "s": 39.84,
+     "e": 40.26,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 40.26
+  },
+  {
+   "words": [
+    {
+     "w": "but",
+     "s": 40.26,
+     "e": 40.52,
+     "key": false
+    },
+    {
+     "w": "not",
+     "s": 40.52,
+     "e": 40.72,
+     "key": false
+    },
+    {
+     "w": "human",
+     "s": 40.72,
+     "e": 41.02,
+     "key": false
+    },
+    {
+     "w": "understanding.",
+     "s": 41.02,
+     "e": 41.44,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 41.79
+  },
+  {
+   "words": [
+    {
+     "w": "It's",
+     "s": 41.79,
+     "e": 42.14,
+     "key": false
+    },
+    {
+     "w": "worth",
+     "s": 42.14,
+     "e": 42.28,
+     "key": false
+    },
+    {
+     "w": "absolutely",
+     "s": 42.28,
+     "e": 42.84,
+     "key": false
+    },
+    {
+     "w": "nothing",
+     "s": 42.84,
+     "e": 43.24,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 43.24
+  },
+  {
+   "words": [
+    {
+     "w": "unless",
+     "s": 43.24,
+     "e": 43.5,
+     "key": false
+    },
+    {
+     "w": "there's",
+     "s": 43.5,
+     "e": 43.94,
+     "key": false
+    },
+    {
+     "w": "consciousness",
+     "s": 44.02,
+     "e": 44.42,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 44.42
+  },
+  {
+   "words": [
+    {
+     "w": "to",
+     "s": 44.42,
+     "e": 44.74,
+     "key": false
+    },
+    {
+     "w": "perceive",
+     "s": 44.75,
+     "e": 45.12,
+     "key": true
+    },
+    {
+     "w": "it.",
+     "s": 45.12,
+     "e": 45.36,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 45.44
+  },
+  {
+   "words": [
+    {
+     "w": "It",
+     "s": 45.44,
+     "e": 45.58,
+     "key": false
+    },
+    {
+     "w": "doesn't",
+     "s": 45.58,
+     "e": 45.8,
+     "key": false
+    },
+    {
+     "w": "even",
+     "s": 45.8,
+     "e": 45.98,
+     "key": false
+    },
+    {
+     "w": "exist",
+     "s": 45.98,
+     "e": 46.42,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 46.42
+  },
+  {
+   "words": [
+    {
+     "w": "without",
+     "s": 46.42,
+     "e": 46.78,
+     "key": false
+    },
+    {
+     "w": "that,",
+     "s": 46.78,
+     "e": 47.16,
+     "key": false
+    },
+    {
+     "w": "right?",
+     "s": 47.28,
+     "e": 47.4,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 47.48
+  },
+  {
+   "words": [
+    {
+     "w": "So",
+     "s": 47.48,
+     "e": 47.62,
+     "key": false
+    },
+    {
+     "w": "this",
+     "s": 47.62,
+     "e": 47.84,
+     "key": false
+    },
+    {
+     "w": "is",
+     "s": 47.84,
+     "e": 47.96,
+     "key": false
+    },
+    {
+     "w": "all",
+     "s": 47.96,
+     "e": 48.14,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 48.14,
+     "e": 48.52,
+     "key": false
+    },
+    {
+     "w": "big",
+     "s": 48.52,
+     "e": 48.72,
+     "key": false
+    },
+    {
+     "w": "game,",
+     "s": 48.72,
+     "e": 49.16,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    4
+   ],
+   "t_off": 49.66
+  },
+  {
+   "words": [
+    {
+     "w": "in",
+     "s": 49.67,
+     "e": 49.74,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 49.74,
+     "e": 49.92,
+     "key": false
+    },
+    {
+     "w": "way,",
+     "s": 49.92,
+     "e": 50.1,
+     "key": false
+    },
+    {
+     "w": "a",
+     "s": 50.28,
+     "e": 50.46,
+     "key": false
+    },
+    {
+     "w": "huge",
+     "s": 50.46,
+     "e": 50.64,
+     "key": true
+    },
+    {
+     "w": "game,",
+     "s": 50.64,
+     "e": 51.04,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 51.43
+  },
+  {
+   "words": [
+    {
+     "w": "but",
+     "s": 51.43,
+     "e": 51.53,
+     "key": false
+    },
+    {
+     "w": "it's",
+     "s": 51.55,
+     "e": 51.72,
+     "key": false
+    },
+    {
+     "w": "going",
+     "s": 51.72,
+     "e": 51.84,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 51.84,
+     "e": 52.04,
+     "key": false
+    },
+    {
+     "w": "force",
+     "s": 52.04,
+     "e": 52.28,
+     "key": true
+    },
+    {
+     "w": "humans",
+     "s": 52.28,
+     "e": 52.54,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    4
+   ],
+   "t_off": 52.54
+  },
+  {
+   "words": [
+    {
+     "w": "to",
+     "s": 52.54,
+     "e": 52.78,
+     "key": false
+    },
+    {
+     "w": "say,",
+     "s": 52.78,
+     "e": 53.06,
+     "key": false
+    },
+    {
+     "w": "well,",
+     "s": 53.18,
+     "e": 53.3,
+     "key": false
+    },
+    {
+     "w": "wait",
+     "s": 53.3,
+     "e": 53.46,
+     "key": true
+    },
+    {
+     "w": "a",
+     "s": 53.46,
+     "e": 53.68,
+     "key": false
+    },
+    {
+     "w": "minute.",
+     "s": 53.68,
+     "e": 53.88,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 54.38
+  },
+  {
+   "words": [
+    {
+     "w": "What",
+     "s": 54.42,
+     "e": 54.66,
+     "key": false
+    },
+    {
+     "w": "do",
+     "s": 54.66,
+     "e": 54.76,
+     "key": false
+    },
+    {
+     "w": "I",
+     "s": 54.76,
+     "e": 54.92,
+     "key": false
+    },
+    {
+     "w": "have",
+     "s": 54.92,
+     "e": 55.1,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 55.1,
+     "e": 55.22,
+     "key": false
+    },
+    {
+     "w": "the",
+     "s": 55.22,
+     "e": 55.34,
+     "key": false
+    },
+    {
+     "w": "machine",
+     "s": 55.34,
+     "e": 55.58,
+     "key": true
+    },
+    {
+     "w": "doesn't?",
+     "s": 55.58,
+     "e": 55.96,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    4
+   ],
+   "t_off": 56.04
+  },
+  {
+   "words": [
+    {
+     "w": "And",
+     "s": 56.04,
+     "e": 56.16,
+     "key": false
+    },
+    {
+     "w": "the",
+     "s": 56.16,
+     "e": 56.3,
+     "key": false
+    },
+    {
+     "w": "answer",
+     "s": 56.3,
+     "e": 56.46,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 56.46,
+     "e": 56.62,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 56.62,
+     "e": 56.76,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 56.76
+  },
+  {
+   "words": [
+    {
+     "w": "is",
+     "s": 56.76,
+     "e": 56.96,
+     "key": false
+    },
+    {
+     "w": "consciousness.",
+     "s": 56.96,
+     "e": 57.48,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 57.98
+  },
+  {
+   "words": [
+    {
+     "w": "Coming",
+     "s": 58.17,
+     "e": 58.46,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 58.48,
+     "e": 58.68,
+     "key": false
+    },
+    {
+     "w": "that",
+     "s": 58.68,
+     "e": 58.8,
+     "key": false
+    },
+    {
+     "w": "conclusion",
+     "s": 58.8,
+     "e": 59.16,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 59.16
+  },
+  {
+   "words": [
+    {
+     "w": "is",
+     "s": 59.16,
+     "e": 59.32,
+     "key": false
+    },
+    {
+     "w": "not",
+     "s": 59.32,
+     "e": 59.46,
+     "key": false
+    },
+    {
+     "w": "an",
+     "s": 59.46,
+     "e": 59.6,
+     "key": false
+    },
+    {
+     "w": "easy",
+     "s": 59.6,
+     "e": 59.78,
+     "key": true
+    },
+    {
+     "w": "thing,",
+     "s": 59.78,
+     "e": 60.1,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 60.26
+  },
+  {
+   "words": [
+    {
+     "w": "but",
+     "s": 60.26,
+     "e": 60.4,
+     "key": false
+    },
+    {
+     "w": "everybody",
+     "s": 60.4,
+     "e": 60.76,
+     "key": false
+    },
+    {
+     "w": "needs",
+     "s": 60.76,
+     "e": 61.04,
+     "key": false
+    },
+    {
+     "w": "to",
+     "s": 61.04,
+     "e": 61.32,
+     "key": false
+    },
+    {
+     "w": "start",
+     "s": 61.42,
+     "e": 61.66,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 61.66
+  },
+  {
+   "words": [
+    {
+     "w": "thinking",
+     "s": 61.66,
+     "e": 62.42,
+     "key": true
+    },
+    {
+     "w": "about",
+     "s": 62.42,
+     "e": 62.7,
+     "key": false
+    },
+    {
+     "w": "it.",
+     "s": 62.7,
+     "e": 63.2,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 63.7
+  },
+  {
+   "words": [
+    {
+     "w": "One",
+     "s": 64.06,
+     "e": 64.36,
+     "key": false
+    },
+    {
+     "w": "must",
+     "s": 64.36,
+     "e": 64.58,
+     "key": false
+    },
+    {
+     "w": "know",
+     "s": 64.58,
+     "e": 64.9,
+     "key": true
+    },
+    {
+     "w": "oneself,",
+     "s": 64.9,
+     "e": 65.42,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 65.42
+  },
+  {
+   "words": [
+    {
+     "w": "and",
+     "s": 65.42,
+     "e": 65.7,
+     "key": false
+    },
+    {
+     "w": "oneself,",
+     "s": 65.7,
+     "e": 66.14,
+     "key": false
+    },
+    {
+     "w": "frankly,",
+     "s": 66.38,
+     "e": 66.64,
+     "key": false
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    2
+   ],
+   "t_off": 66.9
+  },
+  {
+   "words": [
+    {
+     "w": "is",
+     "s": 66.9,
+     "e": 66.96,
+     "key": false
+    },
+    {
+     "w": "the",
+     "s": 66.96,
+     "e": 67.12,
+     "key": false
+    },
+    {
+     "w": "world.",
+     "s": 67.12,
+     "e": 67.44,
+     "key": true
+    }
+   ],
+   "fillers": [],
+   "lines": [
+    3
+   ],
+   "t_off": 67.94
+  }
+ ],
+ "endcard": {
+  "dur": 4.0,
+  "fade_frames": 15
+ },
+ "caption_y": 0.73
+}

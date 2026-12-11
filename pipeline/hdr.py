@@ -69,46 +69,89 @@ def is_hdr(path):
     return t.strip().strip(",").strip() in ("arib-std-b67", "smpte2084")
 
 
-def check(slug):
-    """python3 -I pipeline/hdr.py check <slug>
-    Proves the head shots were converted: puts the user's reference of the original, the raw decode and the
-    rendered head master side by side (.work/<slug>/colour_check.jpg) and compares their colourfulness. The raw
-    HLG decode is pale (mean saturation about 0.12 on this set); the original and a correct conversion sit near
-    0.19-0.20. Look at the sheet as well: skin should be warm, the sweater mid grey, the shelves black."""
-    import os, subprocess, sys
+def check(slug, final=False):
+    """python3 -I pipeline/hdr.py check <slug> [--final]
+    Proves the head shots are in natural colour. Takes a frame from the middle of the first head scene of the
+    rendered head master (or, with --final, of the delivered mp4), cuts the very same picture from the source with
+    the crop head.py used (.work/<slug>/head_crops.json), and compares the two above the subtitles. Writes
+    .work/<slug>/colour_check.jpg.
+
+    HDR (HLG) source: the raw decode of the source is pale (mean saturation about 0.12 on the 4K Tao set); the
+    original as seen on YouTube and a correct conversion sit near 0.19-0.20. FAIL if the render is as pale as the
+    raw decode. The sheet also shows the user's reference of the original (docs/reference/head-colour-original.webp):
+    skin should be warm, the sweater mid grey, the shelves black.
+    SDR source (BT.709, 8-bit): the source already is the original's colour, so the render must match it. FAIL if
+    any channel's mean is more than 3 levels off, or the mean saturation more than 6% off (a wrong colour matrix or
+    range shows up as a shift of 5-15 levels)."""
+    import json, os, subprocess, sys
     from PIL import Image
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from common import work_dir, head_source, load_spec, REPO
+    from common import work_dir, short_dir, REPO, W, H, FPS
     wd = work_dir(slug)
-    src, t0 = head_source(slug)
-    a, b = load_spec(slug)["segments"][0]
+    hc = json.load(open(os.path.join(wd, "head_crops.json")))
+    src, t0, cw, sh, hpic = hc["source"], hc["t0"], hc["cw"], hc["sh"], hc["hc"]
+    segs = [g["src"] for g in hc["segments"]]
+    joins = [0.0]
+    for a, b in segs:
+        joins.append(joins[-1] + b - a)
+    # the middle of the first head scene (else of the first segment)
+    tp = min(2.5, joins[1] / 2)
+    edl_path = os.path.join(wd, "edl.json")
+    if os.path.exists(edl_path):
+        heads = [x for x in json.load(open(edl_path))["scenes"] if x["kind"] == "head"]
+        if heads:
+            tp = (heads[0]["t0"] + heads[0]["t1"]) / 2
+    f = int(round(tp * FPS))
+    k = max(i for i in range(len(segs)) if round(joins[i] * FPS) <= f)
+    a, b = segs[k]
+    fk = f - round(joins[k] * FPS)
+    left = hc["segments"][k]["left"][min(fk, len(hc["segments"][k]["left"]) - 1)]
+    ts = a + fk / FPS
+    rh = round(960 * hpic / H)      # height of the head picture in the 540x960 comparison frames
 
-    def grab(args, vf):
-        raw = subprocess.run(["ffmpeg", "-v", "error"] + args + ["-frames:v", "1", "-vf", vf, "-f", "rawvideo",
-                              "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-        return np.frombuffer(raw, np.uint8).reshape(960, 540, 3)
+    def grab(args, vf, h=960, bt709=True):
+        # the renders are BT.709; an HDR source is decoded with its own (BT.2020) matrix, as before
+        vf += ",scale=in_color_matrix=bt709:in_range=tv,format=rgb24" if bt709 else ""
+        raw = subprocess.run(["ffmpeg", "-v", "error"] + args + ["-frames:v", "1", "-vf", vf,
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.uint8).reshape(h, 540, 3)
 
     def sat(x):
         x = x.astype(np.float32) / 255
         return float(((x.max(-1) - x.min(-1)) / np.maximum(x.max(-1), 1e-6)).mean())
-    t = min(2.5, (b - a) / 2)
-    done = grab(["-ss", f"{t:.2f}", "-i", os.path.join(wd, "head_master.mp4")], "scale=540:960")
-    # the raw decode, cropped roughly where he sits (only for the comparison picture)
-    rawf = grab(["-ss", f"{a + t - t0:.2f}", "-i", src], "crop=1216:2160:1700:0,scale=540:960")
-    ref = Image.open(os.path.join(REPO, "docs", "reference", "head-colour-original.webp")).convert("RGB")
-    ref = np.asarray(ref.crop((455, 0, 1100, 1146)).resize((540, 960)))
-    sheet = Image.fromarray(np.concatenate([ref, rawf, done], 1))
-    out = os.path.join(wd, "colour_check.jpg")
-    sheet.save(out, quality=90)
-    s_ref, s_raw, s_done = sat(ref), sat(rawf), sat(done)
-    print(f"{out}: original (reference) | raw decode | rendered head master")
-    print(f"mean saturation: reference {s_ref:.3f}, raw decode {s_raw:.3f}, rendered {s_done:.3f}")
-    if is_hdr(src) and s_done < s_raw * 1.25:
-        sys.exit("FAIL: the rendered head shots are as pale as the raw HDR decode. The conversion was not applied.")
-    print("OK: the head shots are converted" if is_hdr(src) else "SDR source: nothing to convert")
+    video = os.path.join(short_dir(slug), f"{slug}.mp4") if final else os.path.join(wd, "head_master.mp4")
+    done = grab(["-ss", f"{f / FPS:.4f}", "-i", video], "scale=540:960")
+    x = int(round(left)) // 2 * 2
+    hdr_src = is_hdr(src)
+    rawf = grab(["-ss", f"{ts - t0:.4f}", "-i", src], f"crop={cw}:{sh}:{x}:0,scale=540:{rh}", rh, bt709=not hdr_src)
+    rawf = np.concatenate([rawf, np.zeros((960 - rh, 540, 3), np.uint8)], 0)
+    cmp_h = int(960 * 0.62)          # compare above the subtitles (and above any strip below the picture)
+    cols = [rawf, done]
+    if hdr_src:
+        ref = Image.open(os.path.join(REPO, "docs", "reference", "head-colour-original.webp")).convert("RGB")
+        cols = [np.asarray(ref.crop((455, 0, 1100, 1146)).resize((540, 960)))] + cols
+    Image.fromarray(np.concatenate(cols, 1)).save(os.path.join(wd, "colour_check.jpg"), quality=90)
+    what = "delivered mp4" if final else "rendered head master"
+    print(f"{os.path.join(wd, 'colour_check.jpg')}: " + ("original (reference) | " if hdr_src else "")
+          + f"source decode | {what} (program {f / FPS:.2f} s = source {ts:.2f} s)")
+    r, d = rawf[:cmp_h].astype(np.float32), done[:cmp_h].astype(np.float32)
+    s_raw, s_done = sat(r), sat(d)
+    if hdr_src:
+        s_ref = sat(cols[0])
+        print(f"mean saturation: reference {s_ref:.3f}, raw decode {s_raw:.3f}, rendered {s_done:.3f}")
+        if s_done < s_raw * 1.25:
+            sys.exit("FAIL: the rendered head shots are as pale as the raw HDR decode. The conversion was not applied.")
+        print("OK: the head shots are converted")
+        return
+    dm = d.reshape(-1, 3).mean(0) - r.reshape(-1, 3).mean(0)
+    print(f"SDR source: mean R,G,B difference (render - source) {dm[0]:+.1f} {dm[1]:+.1f} {dm[2]:+.1f} levels; "
+          f"mean saturation source {s_raw:.3f}, render {s_done:.3f} ({100 * (s_done / s_raw - 1):+.1f}%)")
+    if np.abs(dm).max() > 3.0 or abs(s_done / s_raw - 1) > 0.06:
+        sys.exit("FAIL: the head shots do not keep the source's colour (check the colour matrix and range in head.py)")
+    print("OK: the head shots keep the source's natural colour")
 
 
 if __name__ == "__main__":
     import sys
-    if len(sys.argv) == 3 and sys.argv[1] == "check":
-        check(sys.argv[2])
+    if len(sys.argv) >= 3 and sys.argv[1] == "check":
+        check(sys.argv[2], final="--final" in sys.argv[3:])

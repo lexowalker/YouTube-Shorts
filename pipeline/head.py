@@ -4,9 +4,19 @@
 
 - Every head scene is framed the same way: the same full-height 9:16 crop, centred on his face. The crop stays
   fixed while he sits still and follows him slowly when he leans in to read (see face_tracks).
-- The 4K source is HDR (HLG). It is converted to SDR with pipeline/hdr.py, not by raising saturation.
+- The 4K source is HDR (HLG). It is converted to SDR with pipeline/hdr.py, not by raising saturation. An SDR source
+  (e.g. an item whose best file is a 1080p BT.709 MKV) is passed through as it is.
 - Frame f of head_master.mp4 is program frame f: segments are laid end to end exactly as the audio is cut.
 Each segment is cached in .work/<slug>/head/, keyed by its times and crop, so changing one cut re-renders one piece.
+
+Close-framed sources ("head_fit" in short.json, default 1.0):
+  In the 4K Tao recordings his chin sits at about 60-65% of the frame height, just above the subtitles at 73%. In
+  closer-framed recordings (e.g. the 2023 1080p conversations) it sits at about 80%, so subtitles at 73% would cover
+  his mouth and beard. There is no picture below the frame to show instead, so the picture is made shorter: with
+  "head_fit": 0.85 it fills the top 85% of the frame (the 9:16 crop becomes a little wider, still centred on his
+  face, still the full height of the source), and the strip below continues the picture's own bottom edge (his
+  sweater), defocused and falling into shadow. That strip lies under YouTube's Shorts overlay (bottom ~20%).
+      python3 -I pipeline/head.py <slug> --measure     where his face sits in each segment, and a suggested head_fit
 """
 import argparse, hashlib, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -14,6 +24,50 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import W, H, FPS, work_dir, source_path, source_info, load_spec, head_source
 import hdr
+
+CAPTION_TOP = 0.68   # top of a two-line subtitle centred at 73% of the height (render.Captions)
+
+
+def extend_below(pic, hc):
+    """pic: (hc, W, 3) float32, the head picture filling the top of the frame. Returns the full (H, W, 3) frame: the
+    strip below continues the colour of the picture's bottom edge (his sweater), defocused, and falls off into
+    shadow. Only the picture's own bottom rows are used, so nothing of his face is ever reflected into the strip."""
+    import cv2
+    ext = H - hc
+    if ext <= 0:
+        return pic
+    edge = cv2.GaussianBlur(pic[hc - 24:hc].mean(0, keepdims=True), (0, 0), sigmaX=40, sigmaY=0.1)
+    canvas = np.concatenate([pic, np.repeat(edge, ext, 0)], 0)
+    blur = cv2.GaussianBlur(canvas, (0, 0), 18)
+    y = np.arange(H, dtype=np.float32)
+    w = np.clip((y - (hc - 50)) / 110, 0, 1)
+    w = (w * w * (3 - 2 * w))[:, None, None]
+    d = np.clip((y - hc) / ext, 0, 1)
+    shade = (1 - 0.72 * d * d * (3 - 2 * d))[:, None, None]
+    return (canvas * (1 - w) + blur * w) * shade
+
+
+def measure(slug, spec):
+    """Where his face sits in each segment (Haar face box, 2 samples a second), and the head_fit that keeps the
+    bottom of the face box (lower lip / top of the beard) clear of the subtitles in most frames."""
+    from facetrack import boxes
+    info = source_info(source_path(slug))
+    band = tuple(spec.get("face_x_band", (0.33, 0.86)))
+    allb = []
+    for a, b in spec["segments"]:
+        r = [x for x in boxes(source_path(slug), a, b, info["w"], info["h"], band) if x[1] is not None]
+        if not r:
+            print(f"  {a:.2f}-{b:.2f}: no face found")
+            continue
+        bot = np.array([x[3] for x in r])
+        allb += list(bot)
+        print(f"  {a:.2f}-{b:.2f}: face centre x {np.median([x[1] for x in r]):.2f}, top {np.median([x[2] for x in r]):.2f}, "
+              f"bottom {np.percentile(bot, 10):.2f}..{np.median(bot):.2f}..{np.percentile(bot, 90):.2f}")
+    if allb:
+        p75 = float(np.percentile(allb, 75))
+        fit = min(1.0, np.floor(CAPTION_TOP / p75 * 100) / 100)
+        print(f"face box bottom, 75th percentile: {p75:.2f} of the frame -> suggested head_fit {fit:.2f}"
+              + ("" if fit < 1 else " (full height: no change needed)"))
 
 
 def face_tracks(slug, spec, hinfo, cw):
@@ -49,12 +103,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--measure", action="store_true", help="report where his face sits and suggest a head_fit")
     a = ap.parse_args()
     spec, wd = load_spec(a.slug), work_dir(a.slug)
+    if a.measure:
+        return measure(a.slug, spec)
     src, t0 = head_source(a.slug)
     hinfo = source_info(src)
     sh = hinfo["h"]
-    cw = round(sh * 9 / 16) // 2 * 2
+    fit = float(spec.get("head_fit", 1.0))
+    hc = H if fit >= 1.0 else round(H * fit) // 2 * 2   # height of the picture in the frame
+    cw = round(sh * W / hc) // 2 * 2                     # = the 9:16 crop when hc == H
     hd = os.path.join(wd, "head")
     os.makedirs(hd, exist_ok=True)
     grade = (hdr.ffmpeg_filter(hdr.make_lut(os.path.join(wd, "hlg_to_sdr.cube"))) + ",") if hdr.is_hdr(src) else ""
@@ -62,6 +121,8 @@ def main():
                           "-of", "default=nw=1:nk=1", src], capture_output=True, text=True).stdout
     assert grade or "10" not in pix, "10-bit source but no HDR conversion: check hdr.is_hdr"
     print("HDR source: converting to SDR with pipeline/hdr.py" if grade else "SDR source: no colour conversion")
+    if hc < H:
+        print(f"head_fit {fit}: the picture fills the top {hc} px of the frame ({cw}x{sh} source crop); the strip below continues its bottom edge")
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "13", "-g", "1", "-pix_fmt", "yuv420p",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     tracks = face_tracks(a.slug, spec, hinfo, cw)
@@ -71,8 +132,13 @@ def main():
         f0, f1 = round(p * FPS), round((p + e - s) * FPS)
         p += e - s
         lefts = np.interp(s + np.arange(f1 - f0) / FPS, tt, left)
-        key = hashlib.md5(f"v2-{bool(grade)}-{s:.3f}-{e:.3f}-{f1 - f0}-{hdr.LREF}-{hdr.KNEE}-{hdr.WMAX}-{hdr.CON}-{hdr.SAT}-{hdr.PIVOT}-{np.round(lefts).tobytes().hex()[:4000]}".encode()).hexdigest()[:10]
-        jobs.append((s, e, f1 - f0, os.path.join(hd, f"{key}.mp4"), lefts, moving))
+        fitkey = "" if hc == H else f"-fit{hc}"   # full-height keys stay as they were, so caches stay valid
+        key = hashlib.md5(f"v2-{bool(grade)}-{s:.3f}-{e:.3f}-{f1 - f0}-{hdr.LREF}-{hdr.KNEE}-{hdr.WMAX}-{hdr.CON}-{hdr.SAT}-{hdr.PIVOT}-{np.round(lefts).tobytes().hex()[:4000]}{fitkey}".encode()).hexdigest()[:10]
+        jobs.append((s, e, f1 - f0, os.path.join(hd, f"{key}.mp4"), lefts, moving or hc < H))
+    # the crops used, so hdr.py check can cut the very same picture from the source and compare
+    json.dump({"source": src, "t0": t0, "cw": cw, "sh": sh, "hc": hc, "fit": fit,
+               "segments": [{"src": [j[0], j[1]], "frames": j[2], "left": [round(float(x), 1) for x in j[4]]} for j in jobs]},
+              open(os.path.join(wd, "head_crops.json"), "w"))
 
     def run(j):
         s, e, n, out, lefts, moving = j
@@ -99,7 +165,10 @@ def main():
                 fr = np.frombuffer(buf, np.uint8).reshape(sh, bw, 3)
                 m = np.float32([[1, 0, -(lefts[k] - bx0)], [0, 1, 0]])
                 crop = cv2.warpAffine(fr, m, (cw, sh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-                out_p.stdin.write(cv2.resize(crop, (W, H), interpolation=cv2.INTER_LANCZOS4).tobytes())
+                pic = cv2.resize(crop, (W, hc), interpolation=cv2.INTER_LANCZOS4)
+                if hc < H:
+                    pic = np.clip(extend_below(pic.astype(np.float32), hc) + 0.5, 0, 255).astype(np.uint8)
+                out_p.stdin.write(pic.tobytes())
             out_p.stdin.close()
             out_p.wait()
             dec.wait()

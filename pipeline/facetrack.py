@@ -33,3 +33,27 @@ def track(video, start, end, sw, sh, x_band=(0.33, 0.86)):
         out.append([max(start, 0) + i / RATE, cx])
         i += 1
     return out
+
+
+def boxes(video, start, end, sw, sh, x_band=(0.33, 0.86), rate=2.0):
+    """[[t, cx, top, bottom], ...] of the largest frontal face in the band, as fractions of the frame (None when
+    no face is found). Used by head.py --measure to see where his chin sits against the subtitles."""
+    n = sw * sh * 3
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(start, 0):.3f}", "-i", video, "-t", f"{end - max(start, 0):.3f}",
+                          "-vf", f"fps={rate}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    front = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    out, i = [], 0
+    while True:
+        b = p.stdout.read(n)
+        if len(b) < n:
+            break
+        g = cv2.equalizeHist(cv2.cvtColor(np.frombuffer(b, np.uint8).reshape(sh, sw, 3), cv2.COLOR_BGR2GRAY))
+        f = [r for r in front.detectMultiScale(g, 1.1, 5, minSize=(sh // 6, sh // 6))
+             if x_band[0] * sw < r[0] + r[2] / 2 < x_band[1] * sw]
+        if f:
+            x, y, w, h = max(f, key=lambda r: r[2])
+            out.append([max(start, 0) + i / rate, (x + w / 2) / sw, y / sh, (y + h) / sh])
+        else:
+            out.append([max(start, 0) + i / rate, None, None, None])
+        i += 1
+    return out
