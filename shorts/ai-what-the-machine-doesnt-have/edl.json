@@ -102,8 +102,8 @@
    "crop": [
     465,
     957,
-    1518,
-    2699
+    1508,
+    2680
    ],
    "zoom": [
     1.0,
@@ -252,7 +252,7 @@
    "key": "cma-1955.557",
    "file": ".work/img/cma-1955.557_full.jpg",
    "crop": [
-    1401,
+    1378,
     1828,
     3085,
     5485
@@ -425,15 +425,15 @@
   {
    "t0": 58.07,
    "t1": 63.04,
-   "note": "not an easy thing, but everybody needs to start: the steep Nissaka pass",
+   "note": "not an easy thing, but everybody needs to start: Hokusai's pilgrims on a steep climb, some starting, some resting near the top",
    "kind": "image",
-   "key": "met-55993",
-   "file": ".work/img/met-55993_full.jpg",
+   "key": "met-55281",
+   "file": ".work/img/met-55281_full.jpg",
    "crop": [
-    2404,
-    153,
-    1235,
-    2195
+    1800,
+    42,
+    1425,
+    2534
    ],
    "zoom": [
     1.0,
