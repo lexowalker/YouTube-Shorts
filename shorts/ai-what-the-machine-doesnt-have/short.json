@@ -231,6 +231,111 @@
    "at": 0,
    "head": true,
    "note": "there's every reason to think they will evolve to an AGI"
+  },
+  {
+   "at": {
+    "word": "That's",
+    "after": 5
+   },
+   "image": {
+    "key": "met-37386",
+    "x0": 0.185,
+    "y0": 0.25,
+    "h": 0.7
+   },
+   "note": "happening much more quickly than people expected: Hiroshige's sudden shower, everyone caught out"
+  },
+  {
+   "at": {
+    "seg": 2
+   },
+   "image": {
+    "key": "aic-110542",
+    "x0": 0.505,
+    "y0": 0.012,
+    "h": 0.98
+   },
+   "note": "an AGI will force the issue of consciousness for humans: a giant wind-up automaton, tiny people on its arm"
+  },
+  {
+   "at": {
+    "word": "I",
+    "after": 16
+   },
+   "collage": "wake",
+   "note": "more people will wake up / a plan / a design"
+  },
+  {
+   "at": {
+    "seg": 4
+   },
+   "head": true,
+   "note": "but think about it. This machine can do everything except it can't be"
+  },
+  {
+   "at": {
+    "seg": 5
+   },
+   "image": {
+    "key": "cma-1955.557",
+    "x0": 0.238,
+    "y0": 0.25,
+    "h": 0.75
+   },
+   "note": "can't be real, can't be alive, cannot be conscious: a Noh mask, a human face with no one behind it"
+  },
+  {
+   "at": {
+    "seg": 6
+   },
+   "collage": "mind",
+   "note": "everything a human mind can do (the machine, music, painting), thinking, and understanding"
+  },
+  {
+   "at": {
+    "word": "It's",
+    "after": 41
+   },
+   "head": true,
+   "note": "worth absolutely nothing unless there's consciousness to perceive it"
+  },
+  {
+   "at": {
+    "seg": 9
+   },
+   "image": {
+    "key": "aic-47753",
+    "x0": 0.15,
+    "y0": 0.0,
+    "h": 1.0
+   },
+   "note": "a big game, a huge game: the Wind and Thunder Gods playing Go"
+  },
+  {
+   "at": {
+    "seg": 11
+   },
+   "head": true,
+   "note": "What do I have that the machine doesn't? Consciousness."
+  },
+  {
+   "at": {
+    "seg": 12
+   },
+   "image": {
+    "key": "met-55993",
+    "x0": 0.615,
+    "y0": 0.06,
+    "h": 0.86
+   },
+   "note": "not an easy thing, but everybody needs to start: the steep Nissaka pass"
+  },
+  {
+   "at": {
+    "seg": 15
+   },
+   "head": true,
+   "note": "One must know oneself, and oneself, frankly, is the world."
   }
  ],
  "collages": {
@@ -338,6 +443,136 @@
       "after": 16
      },
      "from": "up"
+    }
+   ]
+  },
+  "mind": {
+   "pieces": [
+    {
+     "img": "cma-1992.138",
+     "box": [
+      0.33,
+      0.09,
+      0.96,
+      0.9
+     ],
+     "tone": "bw",
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "w": 0.84,
+     "rot": -1.5,
+     "at": -0.45,
+     "from": "up",
+     "border": 0
+    },
+    {
+     "img": "aic-21083",
+     "box": [
+      0.18,
+      0.02,
+      0.92,
+      0.56
+     ],
+     "tone": "color",
+     "pos": [
+      0.27,
+      0.19
+     ],
+     "w": 0.42,
+     "rot": -4,
+     "at": {
+      "word": "They",
+      "after": 32
+     },
+     "from": "left"
+    },
+    {
+     "img": "cma-1990.69",
+     "box": [
+      0.27,
+      0.2,
+      0.85,
+      0.77
+     ],
+     "tone": "color",
+     "pos": [
+      0.76,
+      0.49
+     ],
+     "w": 0.4,
+     "rot": 3,
+     "at": {
+      "word": "everything",
+      "after": 32
+     },
+     "from": "right"
+    },
+    {
+     "img": "aic-24388",
+     "box": [
+      0.08,
+      0.12,
+      0.92,
+      0.8
+     ],
+     "tone": "bw",
+     "pos": [
+      0.73,
+      0.2
+     ],
+     "w": 0.42,
+     "rot": 2,
+     "at": {
+      "word": "mind",
+      "after": 32
+     },
+     "from": "up"
+    },
+    {
+     "img": "met-65397",
+     "shape": "cutout",
+     "box": [
+      0.26,
+      0.1,
+      0.77,
+      0.9
+     ],
+     "tone": "bw",
+     "pos": [
+      0.18,
+      0.47
+     ],
+     "w": 0.27,
+     "rot": 0,
+     "at": {
+      "word": "thinking",
+      "after": 37
+     },
+     "from": "left"
+    },
+    {
+     "img": "met-78191",
+     "shape": "cutout",
+     "box": [
+      0.12,
+      0.08,
+      0.87,
+      0.95
+     ],
+     "tone": "color",
+     "pos": [
+      0.5,
+      0.44
+     ],
+     "w": 0.44,
+     "rot": 0,
+     "at": {
+      "word": "not",
+      "after": 40
+     },
+     "from": "down"
     }
    ]
   }

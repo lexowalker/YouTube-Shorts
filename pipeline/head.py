@@ -31,13 +31,23 @@ CAPTION_TOP = 0.68   # top of a two-line subtitle centred at 73% of the height (
 def extend_below(pic, hc):
     """pic: (hc, W, 3) float32, the head picture filling the top of the frame. Returns the full (H, W, 3) frame: the
     strip below continues the colour of the picture's bottom edge (his sweater), defocused, and falls off into
-    shadow. Only the picture's own bottom rows are used, so nothing of his face is ever reflected into the strip."""
+    shadow. Only the picture's own bottom rows are used, so nothing of his face is ever reflected into the strip, and
+    a hand at the bottom edge is not smeared down into it."""
     import cv2
     ext = H - hc
     if ext <= 0:
         return pic
-    edge = cv2.GaussianBlur(pic[hc - 24:hc].mean(0, keepdims=True), (0, 0), sigmaX=40, sigmaY=0.1)
-    canvas = np.concatenate([pic, np.repeat(edge, ext, 0)], 0)
+    row = pic[hc - 24:hc].mean(0)                        # (W, 3): the picture's bottom edge
+    med = np.median(row, 0)                               # the sweater's colour
+    # anything at the edge much lighter or darker than the sweater (a hand, a sleeve in light) is not continued
+    off = np.abs((row - med) @ np.float32([0.299, 0.587, 0.114]))
+    k = np.clip((off - 20) / 40, 0, 1)[:, None]
+    row = row * (1 - k) + med * k
+    edge = cv2.GaussianBlur(row[None], (0, 0), sigmaX=40, sigmaY=0.1)[0]
+    u = np.clip(np.arange(ext, dtype=np.float32) / (0.6 * ext), 0, 1)
+    u = (u * u * (3 - 2 * u))[:, None, None]
+    strip = edge[None] * (1 - u) + med[None, None] * u   # the folds fade out into the plain sweater colour
+    canvas = np.concatenate([pic, strip.astype(np.float32)], 0)
     blur = cv2.GaussianBlur(canvas, (0, 0), 18)
     y = np.arange(H, dtype=np.float32)
     w = np.clip((y - (hc - 50)) / 110, 0, 1)
